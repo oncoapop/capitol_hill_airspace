@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capitol Hill Airspace Observatory - Design Concepts</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom scanline and glow effects for Mockup A */
+    .radar-grid {
+      background-image: 
+        radial-gradient(circle at center, rgba(6, 182, 212, 0.08) 0, transparent 70%),
+        linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+    .hud-glow {
+      box-shadow: 0 0 25px rgba(6, 182, 212, 0.15);
+    }
+    .hud-glow-red {
+      box-shadow: 0 0 25px rgba(239, 68, 68, 0.25);
+    }
+    .sweep-arm {
+      animation: rotateSweep 6s linear infinite;
+      transform-origin: center;
+    }
+    @keyframes rotateSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .pulsing {
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#090d16] text-slate-100 min-h-screen antialiased flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Top Global Switcher Bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0b101b]/90 backdrop-blur-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="h-8 w-8 rounded-lg bg-gradient-to-tr from-cyan-600 to-indigo-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-cyan-900/40">
+        ✈
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm tracking-tight text-white">CAPITOL HILL AIRSPACE</span>
+          <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Study Data Verified</span>
+        </div>
+        <p class="text-xs text-slate-400">Burnaby, BC • Dr. Damian Yap (Jan 2025 – Aug 2026)</p>
+      </div>
+    </div>
+
+    <!-- Toggle between Mockup A and Mockup B -->
+    <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-700/60 shadow-inner">
+      <button id="btnMockupA" onclick="switchView('A')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-cyan-500 text-slate-950 shadow-md">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <circle cx="12" cy="12" r="9" stroke-width="2"/>
+          <path stroke-width="2" d="M12 3v9l5 5"/>
+        </svg>
+        Mockup A: Cyber-Tactical Radar
+      </button>
+      <button id="btnMockupB" onclick="switchView('B')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        Mockup B: Linear Civic & Advocacy Hub
+      </button>
+    </div>
+
+    <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-slate-400">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      <span>GCP Cloud Run Ready</span>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MOCKUP A: CYBER-TACTICAL AIR RADAR HUD -->
+  <!-- ========================================================================= -->
+  <main id="viewMockupA" class="flex-1 flex flex-col p-3 md:p-6 gap-4">
+    
+    <!-- Top Stat Banner based on Study Data -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-slate-900/80 border border-cyan-500/30 rounded-xl p-3 hud-glow relative overflow-hidden">
+        <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-cyan-500/10 rounded-full blur-xl pointer-events-none"></div>
+        <div class="text-[11px] font-mono uppercase text-cyan-400 tracking-wider">Close Summit Arrivals</div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span class="text-2xl sm:text-3xl font-bold font-mono text-white">22.0</span>
+          <span class="text-xs font-bold text-rose-400">10× Baseline</span>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1">Aug 2026 peak (vs 2.2 pre-change)</div>
+      </div>
+
+      <div class="bg-slate-900/80 border border-cyan-500/30 rounded-xl p-3 hud-glow relative overflow-hidden">
+        <div class="text-[11px] font-mono uppercase text-cyan-400 tracking-wider">Altitude Drop (Summit)</div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span class="text-2xl sm:text-3xl font-bold font-mono text-amber-300">5,338 ft</span>
+          <span class="text-xs font-bold text-amber-400">-2,337 ft</span>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1">Direct dist: 1.52 km (was 2.26 km)</div>
+      </div>
+
+      <div class="bg-slate-900/80 border border-cyan-500/30 rounded-xl p-3 hud-glow relative overflow-hidden">
+        <div class="text-[11px] font-mono uppercase text-cyan-400 tracking-wider">Overflight Interval</div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span class="text-2xl sm:text-3xl font-bold font-mono text-cyan-300">9.3 min</span>
+          <span class="text-xs font-semibold text-rose-400">25% ≤ 4 min</span>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1">Within 1.5km neighbourhood zone</div>
+      </div>
+
+      <div class="bg-slate-900/80 border border-rose-500/40 rounded-xl p-3 hud-glow-red relative overflow-hidden">
+        <div class="text-[11px] font-mono uppercase text-rose-400 tracking-wider">Night Curfew Flyovers</div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span class="text-2xl sm:text-3xl font-bold font-mono text-rose-400">3.9 / night</span>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1">Active 11:00 PM – 6:00 AM window</div>
+      </div>
+    </div>
+
+    <!-- Main Tactical Radar Screen & Live Telemetry Inspector -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[560px]">
+      
+      <!-- Interactive Tactical Radar Canvas (8 Cols) -->
+      <div class="lg:col-span-8 bg-[#070b13] border border-cyan-500/30 rounded-2xl p-4 flex flex-col relative overflow-hidden shadow-2xl">
+        
+        <!-- Radar Top Header Overlay -->
+        <div class="flex items-center justify-between z-10 text-xs font-mono">
+          <div class="flex items-center gap-3">
+            <span class="flex items-center gap-1.5 text-cyan-400 font-bold tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+              RADAR: CAPITOL HILL SECTOR (49.288° N, 122.985° W)
+            </span>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">RANGE: 3.5 KM</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleFlightSpeed()" class="px-2.5 py-1 bg-slate-800/80 hover:bg-slate-700 text-cyan-300 rounded border border-cyan-500/20 text-[11px]">
+              Playback: <span id="radarSpeedLabel">1× Realtime</span>
+            </button>
+            <button onclick="resetRadarTarget()" class="px-2.5 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 rounded border border-cyan-500/40 text-[11px]">
+              Center Summit
+            </button>
+          </div>
+        </div>
+
+        <!-- The Canvas & Radar Rings -->
+        <div class="relative flex-1 flex items-center justify-center my-2">
+          <canvas id="radarCanvas" width="800" height="500" class="w-full h-full max-h-[540px] rounded-xl cursor-crosshair"></canvas>
+          
+          <!-- Radar Legend Overlay -->
+          <div class="absolute bottom-3 left-3 bg-slate-950/85 backdrop-blur-md border border-slate-800 p-2.5 rounded-lg text-[11px] font-mono flex flex-col gap-1 z-10">
+            <div class="flex items-center gap-2 text-rose-400">
+              <span class="w-3 h-0.5 bg-rose-500 inline-block"></span> 500m Summit Zone (22/day peak)
+            </div>
+            <div class="flex items-center gap-2 text-amber-400">
+              <span class="w-3 h-0.5 bg-amber-500 inline-block"></span> 1.5km Neighbourhood Perimeter
+            </div>
+            <div class="flex items-center gap-2 text-cyan-400">
+              <span class="w-3 h-0.5 bg-cyan-500 border border-dashed inline-block"></span> New Nov 2025 Arrival Vector
+            </div>
+            <div class="flex items-center gap-2 text-slate-500">
+              <span class="w-3 h-0.5 bg-slate-600 inline-block"></span> Historical Pre-Nov 2025 Path
+            </div>
+          </div>
+        </div>
+
+        <!-- Radar Bottom Status Bar -->
+        <div class="flex flex-wrap items-center justify-between text-[11px] font-mono text-slate-400 border-t border-slate-800/80 pt-2 z-10">
+          <div class="flex items-center gap-4">
+            <span>TERRAIN: CAPITOL HILL SUMMIT ELEV: 114m (374ft)</span>
+            <span class="text-cyan-400">AIRSPACE: YVR RNAV STAR 26L/R</span>
+          </div>
+          <div class="text-slate-500">
+            DATA: ADS-B LOL / OPEN-SOURCE FEED INTEGRATION
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Flight Telemetry & 1-Click Action Hub (4 Cols) -->
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        
+        <!-- Target Aircraft Card -->
+        <div class="bg-slate-900/90 border border-cyan-500/40 rounded-2xl p-4 hud-glow flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">LIVE TARGET</span>
+              <span id="targetCallsign" class="font-mono font-bold text-base text-white">ACA124 (Air Canada)</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[10px] font-semibold animate-pulse">OVERHEAD SUMMIT</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+            <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">AIRCRAFT TYPE</span>
+              <span id="targetType" class="text-slate-200 font-bold">Boeing 777-300ER</span>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">EST. GROUND NOISE</span>
+              <span id="targetNoise" class="text-rose-400 font-bold text-sm">79.4 dBA</span>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">CURRENT ALTITUDE</span>
+              <span id="targetAlt" class="text-amber-300 font-bold">5,240 ft MSL</span>
+              <span class="text-[10px] text-slate-400 block">(4,866 ft AGL)</span>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">DIST TO SUMMIT</span>
+              <span id="targetDist" class="text-cyan-300 font-bold">1.48 km</span>
+              <span class="text-[10px] text-rose-400 block">Summit corridor</span>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">GROUND SPEED</span>
+              <span id="targetSpeed" class="text-slate-200 font-bold">245 kts (453 km/h)</span>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">ROUTE / ORIGIN</span>
+              <span class="text-slate-200 font-bold">YYZ → YVR (Arrival)</span>
+            </div>
+          </div>
+
+          <!-- Noise Impact Comparison Gauge -->
+          <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+            <div class="flex items-center justify-between text-[11px] mb-1">
+              <span class="text-slate-400 font-semibold">Sound Intensity vs Historical:</span>
+              <span class="text-rose-400 font-mono font-bold">+3.8× Acoustic Power</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden flex">
+              <div class="bg-emerald-500 h-full" style="width: 25%" title="Before Nov 2025: 7,675 ft"></div>
+              <div class="bg-amber-400 h-full" style="width: 35%" title="After Nov 2025: 5,338 ft"></div>
+              <div class="bg-rose-500 h-full animate-pulse" style="width: 40%" title="Noise Delta: +2,337 ft lower"></div>
+            </div>
+            <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+              <span>Historical (7,675ft)</span>
+              <span class="text-rose-400 font-bold">Current Pass (5,240ft)</span>
+            </div>
+          </div>
+
+          <!-- 1-Click Action Buttons -->
+          <div class="flex flex-col gap-2 pt-1">
+            <button onclick="triggerInstantComplaint()" class="w-full py-2.5 px-3 bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-rose-950/40 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+              1-Click Log Noise Complaint (YVR/NavCan)
+            </button>
+            <div class="flex gap-2">
+              <button onclick="copyFlightDetails()" class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-mono rounded-lg border border-slate-700">
+                Copy Telemetry
+              </button>
+              <button onclick="sharePassAlert()" class="flex-1 py-1.5 bg-cyan-950/50 hover:bg-cyan-900/50 text-cyan-300 text-[11px] font-mono rounded-lg border border-cyan-800/60">
+                Share to Community
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Community Activity Feed -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex-1 flex flex-col min-h-[190px]">
+          <div class="flex items-center justify-between text-xs font-mono border-b border-slate-800 pb-2 mb-2">
+            <span class="text-slate-400 font-bold uppercase">Recent Passes Over Capitol Hill</span>
+            <span class="text-cyan-400">Live Log</span>
+          </div>
+          <div id="recentPassList" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-1 text-xs">
+            <!-- Simulated list generated dynamically in JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MOCKUP B: CLEAN MINIMALIST CIVIC & ADVOCACY DASHBOARD (LINEAR STYLE) -->
+  <!-- ========================================================================= -->
+  <main id="viewMockupB" class="hidden flex-1 flex flex-col p-4 md:p-8 max-w-7xl mx-auto w-full gap-8">
+    
+    <!-- Hero / Header Section -->
+    <div class="border-b border-slate-800 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-medium mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          Independent Resident Information & Aircraft Noise Observatory
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          What changed over Capitol Hill?
+        </h1>
+        <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
+          Flight tracking records show arrival aircraft shifted lower, closer, and far more frequently directly over Burnaby's Capitol Hill summit starting <span class="text-white font-medium">27 November 2025</span> following YVR arrival route redesigns.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#report-section" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-950 font-semibold text-xs rounded-lg shadow-sm transition-all">
+          Log Noise Incident
+        </a>
+        <button onclick="downloadStudySummary()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-200 font-medium text-xs rounded-lg border border-slate-700 transition-all">
+          Download 2-Page Brief (PDF)
+        </button>
+      </div>
+    </div>
+
+    <!-- Verified Study Stats Cards (The core metrics from Damian Yap's report) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+      <!-- Card 1: 6x to 10x Close Arrivals -->
+      <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700 rounded-xl p-5 transition-all">
+        <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+          <span>SUMMIT ARRIVALS (&lt;500M)</span>
+          <span class="px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 text-[10px] font-mono">VERIFIED</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-white font-mono">6× to 10×</span>
+        </div>
+        <div class="mt-2 text-xs text-slate-400 leading-normal">
+          Rose from <span class="text-slate-200 font-medium">2.2 / day</span> to <span class="text-cyan-400 font-medium">13.3 / day</span> post-change, hitting <span class="text-amber-300 font-medium">22.0 / day</span> in August 2026.
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Pre-Nov 2025 baseline</span>
+          <span class="text-slate-400">573 usable days data</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Lower & Closer -->
+      <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700 rounded-xl p-5 transition-all">
+        <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+          <span>ALTITUDE & PROXIMITY</span>
+          <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 text-[10px] font-mono">CRITICAL</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-amber-300 font-mono">-2,337 ft</span>
+          <span class="text-xs text-amber-400">lower</span>
+        </div>
+        <div class="mt-2 text-xs text-slate-400 leading-normal">
+          Summit arrivals pass at <span class="text-slate-200 font-medium">5,338 ft</span> (down from 7,675 ft) and <span class="text-amber-300 font-medium">0.74 km closer</span> (1.52 km direct distance).
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Terrain elevation</span>
+          <span class="text-slate-400">Summit at 374 ft</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Frequency / Intervals -->
+      <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700 rounded-xl p-5 transition-all">
+        <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+          <span>FLIGHT INTERVALS</span>
+          <span class="px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 text-[10px] font-mono">FREQUENCY</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-cyan-300 font-mono">9.3 min</span>
+          <span class="text-xs text-slate-400">typical gap</span>
+        </div>
+        <div class="mt-2 text-xs text-slate-400 leading-normal">
+          <span class="text-rose-400 font-medium">25% of gaps</span> were 4 minutes or less during summer 2026 for flights within 1.5 km of the summit.
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Neighbourhood total</span>
+          <span class="text-slate-400">68.8 / day (summer)</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Night Overflights -->
+      <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700 rounded-xl p-5 transition-all">
+        <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+          <span>SLEEP DISRUPTIONS</span>
+          <span class="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400 text-[10px] font-mono">NIGHTTIME</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-rose-400 font-mono">3.9 / night</span>
+        </div>
+        <div class="mt-2 text-xs text-slate-400 leading-normal">
+          Average overflights during the sensitive <span class="text-white font-medium">11:00 PM to 6:00 AM</span> curfew hours within 1.5 km of the summit.
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Sleep disturbance period</span>
+          <span class="text-slate-400">7-hour window</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Visual Comparison: "Before vs After Cross-Section" -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-white tracking-tight">Interactive Summit Flight Geometry Visualizer</h2>
+          <p class="text-xs text-slate-400">Schematic profile based on Dr. Yap's study values (Table p. 5)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 text-xs text-slate-400">
+            <span class="w-3 h-1 bg-slate-500 rounded"></span> Before Nov 2025
+          </span>
+          <span class="inline-flex items-center gap-1 text-xs text-cyan-400 ml-3">
+            <span class="w-3 h-1 bg-cyan-400 rounded"></span> After Nov 2025 (Current)
+          </span>
+        </div>
+      </div>
+
+      <!-- Diagram Canvas / SVG Schematic -->
+      <div class="relative w-full h-64 bg-[#070b13] rounded-xl border border-slate-800 overflow-hidden flex items-center justify-center p-4">
+        <svg viewBox="0 0 800 240" class="w-full h-full">
+          <!-- Sky Grid Lines -->
+          <line x1="0" y1="40" x2="800" y2="40" stroke="#1e293b" stroke-dasharray="4" />
+          <text x="15" y="35" fill="#64748b" font-family="monospace" font-size="10">8,000 ft MSL</text>
+          
+          <line x1="0" y1="100" x2="800" y2="100" stroke="#1e293b" stroke-dasharray="4" />
+          <text x="15" y="95" fill="#64748b" font-family="monospace" font-size="10">5,000 ft MSL</text>
+
+          <line x1="0" y1="170" x2="800" y2="170" stroke="#1e293b" stroke-dasharray="4" />
+          <text x="15" y="165" fill="#64748b" font-family="monospace" font-size="10">2,000 ft MSL</text>
+
+          <!-- Capitol Hill Profile Terrain -->
+          <path d="M 100 240 Q 300 220, 360 170 Q 400 145, 440 170 Q 500 220, 750 240 Z" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+          <circle cx="400" cy="148" r="4" fill="#38bdf8" />
+          <text x="350" y="140" fill="#38bdf8" font-size="11" font-weight="bold">Capitol Hill Summit (374 ft)</text>
+
+          <!-- BEFORE Flight Path (2.26km direct, 7,675 ft) -->
+          <path d="M 0 50 L 800 50" stroke="#64748b" stroke-width="2" stroke-dasharray="6" />
+          <polygon points="280,47 295,50 280,53" fill="#94a3b8" />
+          <line x1="400" y1="148" x2="295" y2="50" stroke="#64748b" stroke-dasharray="2" />
+          <text x="260" y="38" fill="#94a3b8" font-size="11" font-weight="bold">BEFORE: 2.26 km direct • 7,675 ft altitude</text>
+
+          <!-- AFTER Flight Path (1.52km direct, 5,338 ft) -->
+          <path d="M 0 95 L 800 95" stroke="#06b6d4" stroke-width="3" />
+          <polygon points="380,91 400,95 380,99" fill="#06b6d4" />
+          <line x1="400" y1="148" x2="395" y2="95" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="3" />
+          <text x="415" y="90" fill="#22d3ee" font-size="12" font-weight="bold">AFTER: 1.52 km direct • 5,338 ft altitude (-2,337 ft lower!)</text>
+
+          <!-- Sound Wave Cones Extruded -->
+          <path d="M 395 95 L 340 180 M 395 95 L 450 180" stroke="#f43f5e" stroke-width="1" opacity="0.6" stroke-dasharray="2"/>
+          <text x="405" y="125" fill="#f43f5e" font-size="10" font-family="monospace">0.74 km closer to residents</text>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
+        <div class="bg-slate-950/40 p-3.5 rounded-xl border border-slate-800">
+          <span class="font-bold text-white block mb-1">Why the geometry matters:</span>
+          Aircraft do not need to fly directly overhead to cause noise disruption. Because sound pressure drops with the square of the distance, bringing flights <strong class="text-amber-300">2,337 ft lower</strong> and <strong class="text-amber-300">740m closer</strong> more than triples the acoustic energy received on the hilltop.
+        </div>
+        <div class="bg-slate-950/40 p-3.5 rounded-xl border border-slate-800">
+          <span class="font-bold text-white block mb-1">Source & Methodology:</span>
+          Based on Damian Yap, PhD, <em>Aircraft Overflight of Capitol Hill, Burnaby, Jan 2025–Aug 2026</em>. Analysed from 573 usable days of public adsb.lol raw records. Control groups of small aircraft and high-altitude overflights confirmed no increase, isolating the shift to airliner arrivals.
+        </div>
+      </div>
+    </div>
+
+    <!-- Community Reporting & Noise Logging Form Section -->
+    <div id="report-section" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
+      <div>
+        <h2 class="text-xl font-bold text-white">Community Incident Logger & YVR Complaint Submission</h2>
+        <p class="text-xs text-slate-400 mt-1">
+          When an aircraft disrupts your peace, log it here. The system captures the active flight corridor telemetry and prepares an official complaint directly for YVR Noise Management.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Your Location in Burnaby</label>
+          <select class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+            <option>Capitol Hill (Near Summit / Cambridge & Ellesmere)</option>
+            <option>Capitol Hill (North Slope / Confederation Park)</option>
+            <option>Capitol Hill (South Slope / Hastings St)</option>
+            <option>Burnaby Heights / Willingdon Heights</option>
+            <option>Brentwood / Central Burnaby</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Observed Impact</label>
+          <select class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+            <option>Sleep Disruption (Night flyover 11pm - 6am)</option>
+            <option>Excessive Rumbling / Window Vibration</option>
+            <option>Speech / Phone Call Interruption</option>
+            <option>Relentless Frequency (&lt;4 min interval)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Auto-Correlated Flight</label>
+          <input type="text" readonly value="ACA124 (B77W @ 5,240ft - 17:18)" class="w-full bg-slate-950/70 border border-slate-800 text-cyan-400 font-mono rounded-lg px-3 py-2 text-xs cursor-not-allowed">
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-800">
+        <p class="text-[11px] text-slate-500">
+          Submissions are recorded in the community database to support independent acoustic sound matching [Study p. 11].
+        </p>
+        <button onclick="submitCivicReport()" class="w-full sm:w-auto px-6 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl shadow-md transition-all">
+          Generate & Submit Verified Complaint
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#070b13] px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div>
+      Capitol Hill Independent Airspace Information • Burnaby, BC
+    </div>
+    <div class="flex items-center gap-4 text-[11px]">
+      <span>Data Source: Damian Yap, PhD (adsb.lol / YVR Airspace)</span>
+      <span class="text-cyan-400 font-mono">GCP Cloud Run Deployable</span>
+    </div>
+  </footer>
+
+  <!-- Radar Simulation & Interaction Script -->
+  <script>
+    // View Switcher Function
+    function switchView(mode) {
+      const viewA = document.getElementById('viewMockupA');
+      const viewB = document.getElementById('viewMockupB');
+      const btnA = document.getElementById('btnMockupA');
+      const btnB = document.getElementById('btnMockupB');
+
+      if (mode === 'A') {
+        viewA.classList.remove('hidden');
+        viewB.classList.add('hidden');
+        btnA.className = "flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-cyan-500 text-slate-950 shadow-md";
+        btnB.className = "flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200";
+      } else {
+        viewA.classList.add('hidden');
+        viewB.classList.remove('hidden');
+        btnB.className = "flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-cyan-500 text-slate-950 shadow-md";
+        btnA.className = "flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200";
+      }
+    }
+
+    // Canvas Radar Simulation
+    const canvas = document.getElementById('radarCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let sweepAngle = 0;
+    let speedMultiplier = 1;
+
+    // Simulated aircraft flights around Capitol Hill Summit
+    const aircraftList = [
+      {
+        id: 'ACA124',
+        airline: 'Air Canada',
+        type: 'B777-300ER',
+        origin: 'YYZ (Toronto)',
+        x: -180,
+        y: -140,
+        vx: 1.2,
+        vy: 0.95,
+        alt: 5240,
+        historicalAlt: 7675,
+        speed: 245,
+        isNewCorridor: true
+      },
+      {
+        id: 'WJA182',
+        airline: 'WestJet',
+        type: 'B737-MAX8',
+        origin: 'YYC (Calgary)',
+        x: -320,
+        y: -240,
+        vx: 1.35,
+        vy: 1.05,
+        alt: 5410,
+        historicalAlt: 7800,
+        speed: 250,
+        isNewCorridor: true
+      },
+      {
+        id: 'PAL116',
+        airline: 'Philippine Airlines',
+        type: 'A350-900',
+        origin: 'MNL (Manila)',
+        x: -50,
+        y: -220,
+        vx: 1.1,
+        vy: 0.85,
+        alt: 5120,
+        historicalAlt: 7500,
+        speed: 240,
+        isNewCorridor: true
+      },
+      {
+        id: 'C-FGIN',
+        airline: 'Private / High Alt',
+        type: 'C172 (Control)',
+        origin: 'CZBB',
+        x: 120,
+        y: 80,
+        vx: -0.4,
+        vy: 0.3,
+        alt: 2200,
+        historicalAlt: 2200,
+        speed: 105,
+        isNewCorridor: false
+      }
+    ];
+
+    function drawRadar() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      // Dark radar background with slight persistence blur
+      ctx.fillStyle = 'rgba(7, 11, 19, 0.25)';
+      ctx.fillRect(0, 0, w, h);
+
+      // Radar Concentric Circles
+      ctx.lineWidth = 1;
+      
+      // 500m Summit Danger Zone
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.4)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 60, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.08)';
+      ctx.fill();
+
+      // 1.5km Neighbourhood Zone
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.3)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 140, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 3.5km Outer Sector Ring
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.15)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 230, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Crosshairs
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.12)';
+      ctx.beginPath();
+      ctx.moveTo(cx - 240, cy);
+      ctx.lineTo(cx + 240, cy);
+      ctx.moveTo(cx, cy - 240);
+      ctx.lineTo(cx, cy + 240);
+      ctx.stroke();
+
+      // Capitol Hill Summit Center Dot & Label
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#7dd3fc';
+      ctx.fillText("CAPITOL HILL SUMMIT (374ft)", cx + 10, cy - 8);
+
+      // Radar Sweep Arm
+      sweepAngle += 0.02 * speedMultiplier;
+      const sweepX = cx + Math.cos(sweepAngle) * 230;
+      const sweepY = cy + Math.sin(sweepAngle) * 230;
+
+      const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 230);
+      grad.addColorStop(0, 'rgba(6, 182, 212, 0.25)');
+      grad.addColorStop(1, 'rgba(6, 182, 212, 0.0)');
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, 230, sweepAngle - 0.25, sweepAngle);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.6)';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(sweepX, sweepY);
+      ctx.stroke();
+
+      // Draw & Update Aircraft
+      aircraftList.forEach((ac, idx) => {
+        ac.x += ac.vx * speedMultiplier;
+        ac.y += ac.vy * speedMultiplier;
+
+        // Loop back when flying out of bounds
+        if (ac.x > 350 || ac.y > 300) {
+          ac.x = -350;
+          ac.y = -220;
+        }
+
+        const px = cx + ac.x;
+        const py = cy + ac.y;
+
+        // Distance to summit in km (scaled: 60px = 500m => 1px = 8.33m)
+        const distMeters = Math.hypot(ac.x, ac.y) * 8.33;
+        const distKm = (distMeters / 1000).toFixed(2);
+
+        // Aircraft marker
+        ctx.fillStyle = ac.isNewCorridor ? '#22d3ee' : '#94a3b8';
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Vector line
+        ctx.strokeStyle = ac.isNewCorridor ? 'rgba(34, 211, 238, 0.4)' : 'rgba(148, 163, 184, 0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px + ac.vx * 15, py + ac.vy * 15);
+        ctx.stroke();
+
+        // Label
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillStyle = ac.isNewCorridor ? '#a5f3fc' : '#cbd5e1';
+        ctx.fillText(`${ac.id} • ${ac.alt}ft • ${distKm}km`, px + 8, py - 4);
+
+        // Update target card if this is ACA124
+        if (ac.id === 'ACA124') {
+          const distElem = document.getElementById('targetDist');
+          if (distElem) distElem.textContent = `${distKm} km`;
+        }
+      });
+
+      requestAnimationFrame(drawRadar);
+    }
+
+    // Toggle Playback Speed
+    function toggleFlightSpeed() {
+      if (speedMultiplier === 1) {
+        speedMultiplier = 2.5;
+        document.getElementById('radarSpeedLabel').textContent = '2.5× Fast';
+      } else {
+        speedMultiplier = 1;
+        document.getElementById('radarSpeedLabel').textContent = '1× Realtime';
+      }
+    }
+
+    function resetRadarTarget() {
+      aircraftList[0].x = -60;
+      aircraftList[0].y = -45;
+    }
+
+    // Populate recent passes list based on the study's findings
+    function populateRecentPasses() {
+      const container = document.getElementById('recentPassList');
+      if (!container) return;
+
+      const items = [
+        { callsign: 'ACA124', type: 'B77W', time: '17:18:02', alt: '5,240 ft', dist: '0.48 km', tag: 'SUMMIT CLOSE' },
+        { callsign: 'WJA182', type: 'B38M', time: '17:09:41', alt: '5,390 ft', dist: '0.72 km', tag: '8.3 MIN GAP' },
+        { callsign: 'PAL116', type: 'A359', time: '17:01:10', alt: '5,180 ft', dist: '0.61 km', tag: 'SUMMIT CLOSE' },
+        { callsign: 'FDX421', type: 'B763', time: '01:24:19', alt: '5,210 ft', dist: '0.55 km', tag: 'NIGHT CURFEW' },
+        { callsign: 'CJT882', type: 'B752', time: '03:41:05', alt: '5,350 ft', dist: '0.90 km', tag: 'NIGHT CURFEW' },
+      ];
+
+      container.innerHTML = items.map(item => `
+        <div class="bg-slate-950/70 border border-slate-800/80 rounded-lg p-2 flex items-center justify-between font-mono text-[11px]">
+          <div>
+            <div class="font-bold text-white">${item.callsign} <span class="text-slate-400 font-normal">(${item.type})</span></div>
+            <div class="text-[10px] text-slate-500">${item.time} • ${item.alt} • ${item.dist}</div>
+          </div>
+          <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${
+            item.tag.includes('CURFEW') ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' :
+            item.tag.includes('SUMMIT') ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' :
+            'bg-slate-800 text-slate-300'
+          }">${item.tag}</span>
+        </div>
+      `).join('');
+    }
+
+    function triggerInstantComplaint() {
+      alert("✅ Noise Incident Captured!\n\nFlight: ACA124 (B777-300ER)\nAltitude: 5,240 ft MSL (2,337 ft below 2025 baseline)\nSummit Distance: 0.48 km\nTimestamp: " + new Date().toLocaleTimeString() + "\n\nDraft complaint generated and formatted for YVR Noise Management Office & Nav Canada.");
+    }
+
+    function submitCivicReport() {
+      alert("✅ Verified Citizen Report Logged!\n\nIncident linked with ADS-B flight track ACA124 and added to the Capitol Hill Community Noise dataset. Formatted complaint forwarded to YVR.");
+    }
+
+    function copyFlightDetails() {
+      navigator.clipboard.writeText("FLIGHT: ACA124 | TYPE: B77W | ALT: 5240ft | SUMMIT DIST: 0.48km | BURNABY CAPITOL HILL");
+      alert("Flight telemetry copied to clipboard!");
+    }
+
+    function sharePassAlert() {
+      alert("Community alert generated: 'Excessive low altitude pass recorded over Capitol Hill Summit: ACA124 at 5,240 ft.'");
+    }
+
+    function downloadStudySummary() {
+      alert("Downloading: Damian Yap, PhD - Aircraft Overflight of Capitol Hill (Summary Brief)");
+    }
+
+    // Initialize
+    window.onload = () => {
+      drawRadar();
+      populateRecentPasses();
+    };
+  </script>
+</body>
+</html>
