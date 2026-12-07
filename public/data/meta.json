@@ -1,0 +1,164 @@
+{
+  "generated_utc": "2026-12-07T09:24:31.535399Z",
+  "date_min": "2025-01-01",
+  "date_max": "2026-12-06",
+  "noise_date_min": "2026-06-13",
+  "noise_date_max": "2026-12-06",
+  "summer_linked": 565,
+  "summer_ge60": 205,
+  "fall_candidates": 6827,
+  "fall_linked": 2603,
+  "fall_ge60": 713,
+  "cal_removed": 7,
+  "combined_linked": 3168,
+  "combined_ge60": 918,
+  "combined_gt60": 883,
+  "combined_pct60": 29.0,
+  "combined_ge65": 111,
+  "combined_night": 307,
+  "combined_q25_dba": 55.7,
+  "combined_median_dba": 58.0,
+  "combined_q75_dba": 60.3,
+  "combined_max_dba": 73.0,
+  "jet_linked": 1700,
+  "jet_ge60": 526,
+  "non_jet_linked": 1468,
+  "non_jet_ge60": 392,
+  "top_types": [
+    {
+      "type": "DH8D",
+      "cat": "Turboprop",
+      "n": 693,
+      "ge60": 116,
+      "pct60": 16.7,
+      "med": 57.5,
+      "max": 72.5
+    },
+    {
+      "type": "B77W",
+      "cat": "Widebody Jet",
+      "n": 260,
+      "ge60": 86,
+      "pct60": 33.1,
+      "med": 58.6,
+      "max": 71.8
+    },
+    {
+      "type": "B789",
+      "cat": "Widebody Jet",
+      "n": 253,
+      "ge60": 140,
+      "pct60": 55.3,
+      "med": 60.4,
+      "max": 68.3
+    },
+    {
+      "type": "B190",
+      "cat": "Turboprop",
+      "n": 173,
+      "ge60": 55,
+      "pct60": 31.8,
+      "med": 58.7,
+      "max": 66.7
+    },
+    {
+      "type": "CRJ9",
+      "cat": "Jet",
+      "n": 135,
+      "ge60": 17,
+      "pct60": 12.6,
+      "med": 55.2,
+      "max": 63.8
+    },
+    {
+      "type": "B738",
+      "cat": "Jet",
+      "n": 121,
+      "ge60": 33,
+      "pct60": 27.3,
+      "med": 57.7,
+      "max": 67.1
+    },
+    {
+      "type": "B350",
+      "cat": "Turboprop",
+      "n": 118,
+      "ge60": 33,
+      "pct60": 28.0,
+      "med": 58.4,
+      "max": 66.1
+    },
+    {
+      "type": "A321",
+      "cat": "Jet",
+      "n": 115,
+      "ge60": 7,
+      "pct60": 6.1,
+      "med": 55.6,
+      "max": 63.3
+    },
+    {
+      "type": "B763",
+      "cat": "Widebody Jet",
+      "n": 106,
+      "ge60": 43,
+      "pct60": 40.6,
+      "med": 59.2,
+      "max": 68.5
+    },
+    {
+      "type": "E295",
+      "cat": "Jet",
+      "n": 100,
+      "ge60": 13,
+      "pct60": 13.0,
+      "med": 55.3,
+      "max": 68.3
+    },
+    {
+      "type": "B38M",
+      "cat": "Jet",
+      "n": 84,
+      "ge60": 14,
+      "pct60": 16.7,
+      "med": 57.3,
+      "max": 66.1
+    },
+    {
+      "type": "C172",
+      "cat": "Light Aircraft",
+      "n": 82,
+      "ge60": 22,
+      "pct60": 26.8,
+      "med": 57.0,
+      "max": 65.3
+    },
+    {
+      "type": "BCS3",
+      "cat": "Jet",
+      "n": 72,
+      "ge60": 12,
+      "pct60": 16.7,
+      "med": 56.7,
+      "max": 67.0
+    },
+    {
+      "type": "B735",
+      "cat": "Jet",
+      "n": 71,
+      "ge60": 30,
+      "pct60": 42.3,
+      "med": 59.4,
+      "max": 66.9
+    },
+    {
+      "type": "A333",
+      "cat": "Widebody Jet",
+      "n": 68,
+      "ge60": 42,
+      "pct60": 61.8,
+      "med": 60.3,
+      "max": 69.4
+    }
+  ]
+}
