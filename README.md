@@ -8,16 +8,23 @@ An independent, measurement-based civic portal for residents, press, and regulat
 
 ---
 
-## Verified Dataset Summary (Jan 2025 – Dec 6, 2026)
+## Evidence through December 15, 2026
 
-1. **Trajectory Archive (`adsb.lol` + OpenSky Network):**
-   - **1 Jan 2025 – 31 Aug 2026:** `24,156` passages from `adsb.lol` open archives (`573` usable days in the independent study; arrivals within `500 m` of the summit increased from `2.21/day` before 27 Nov 2025 to `13.34/day` after and `22.0/day` in Aug 2026, median closest altitude dropping from `7,675 ft` to `5,338 ft`).
-   - **1 Sep 2026 – 6 Dec 2026:** Recorded via the automated OpenSky Network API collector (`1.5 km` Capitol Hill zone; `6,827` overflights screened against YVR WebTrak from `8 Sep – 6 Dec 2026`, while `1–7 Sep 2026` reflects WebTrak's 90-day retention roll-off).
-2. **Confederation Park NMT Acoustic Correlation (Jun 13 – Dec 6, 2026):**
-   - **Combined clean uniquely linked events:** **`3,168`** (`565` from `13 Jun – 31 Aug 2026` `adsb.lol` + WebTrak; `2,603` from `8 Sep – 6 Dec 2026` OpenSky + WebTrak after excluding `7` scheduled `12:00`/`18:00` NMT calibration test tones `91.0–99.9 dBA`).
-   - **Threshold metrics:** **`918`** events `>= 60.0 dBA` (`29.0%`; **`883`** strictly `> 60.0 dBA`), **`111`** events `>= 65.0 dBA`, **`307`** nighttime events (`23:00–07:00` Vancouver local time).
-   - **Distribution:** Median peak **`58.0 dBA`** (`IQR 55.7–60.3 dBA`).
-   - **Jet vs. Non-Jet Split:** Jets (widebody + narrowbody/biz): `1,700` linked (`526 >= 60.0 dBA`); Turboprops, helicopters & light aircraft: `1,468` linked (`392 >= 60.0 dBA`).
+The [original study](public/aircraft-overflight-capitol-hill-study.pdf) counts each aircraft once per usable day. Its tables give 700 likely commercial arrivals within 500 m in 317 days and 3,416 in 256 days, a 6.04-fold change. The difference between medians is 2,337 ft lower and 0.74 km closer. See the [corrections](https://capitol-hill-airspace.web.app/#study-corrections) for the original PDF’s inconsistent conclusion and acoustic interpretation.
+
+The Explorer counts repeat passages within 1.5 km. Both periods now use adsb.lol. The earlier release combined the summer sample with OpenSky in fall, so its 3,168 selected rows are a different sample. The two archive extracts contain 24,156 and 9,935 passages. The second begins at midnight UTC on September 1, adding 39 records to August 31 Vancouver time.
+
+| Vancouver dates in 2026 | Usable sound comparisons | Selected peaks | At least 60 dBA |
+|---|---:|---:|---:|
+| June 13 to August 31 | 1,245 | 565 | 205 |
+| September 1 to December 15 | 3,468 | 1,631 | 538 |
+| Combined | 4,713 | 2,196 | 743 |
+
+The 33.8% share is conditional on selection. Of the 2,196 peaks, 718 exceeded 60 dBA, 84 reached 65 dBA and 217 fell in the 23:00–07:00 interval. The median was 58.7 dBA (IQR 56.5–60.8). Including three suspected calibration artifacts raises the maximum from 78.6 to 91.0 dBA and the count at or above 60 to 746. A station log is needed to verify the cause.
+
+Type comparisons require matching codes from both sources. The sample includes 1,183 jet rows, 781 non-jet rows and 232 with conflicting or missing evidence. Timing and type agreement alone cannot establish which aircraft generated a sound. These selected windows cannot quantify a change in residential exposure.
+
+The builder reads local upstream CSVs listed in [the script](scripts/build_explorer_data.py), including the summer disposition file alongside the selected rows. The public JSON supports summary checks. Rebuilding from the original measurements requires the upstream archives and analysis.
 
 ---
 
@@ -25,8 +32,8 @@ An independent, measurement-based civic portal for residents, press, and regulat
 
 - **Daily Planes & Noise Explorer (`public/explorer.html`):**
   - Static JSON architecture (`public/data/daily_summary.json`, `public/data/meta.json`, `public/data/months/2026-06.json`–`2026-12.json`) generated deterministically by `scripts/build_explorer_data.py`.
-  - Interactive Chart.js daily timeline (`Noise Era Jun–Dec 2026`, `Fall Audit Sep–Dec 2026`, `Full 2-Year Jan 2025–Dec 2026`) with vertical reference markers at `2025-11-27` (VAMP launch) and `2026-09-01` (OpenSky transition) and explicit `Archive Coverage Gap` handling on `adsb.lol` outage dates (`2026-06-20`, `2026-07-12`).
-  - Day Inspector with Prev/Next/Date Picker, `Latest` / `Busiest Day` / `Most >= 60 dBA` jumps, 24-hour local distribution chart, `Confirmed Noise Events` vs `All Overflights` mode toggle, filter pills (`All`, `>= 60 dBA`, `>= 65 dBA`, `Night (23–07)`, `All Jets`, `Widebody Jets`, `Turboprop / Local`), expandable per-flight verification drawers, and client-side CSV export.
+  - Daily totals count passages. The field `scr` counts usable central and reference comparisons. A null value denotes unavailable coverage. Partial days are flagged, and every day with readings covers selected windows only.
+  - The inspector lists selected summer peaks or fall candidate rows. The CSV separates peak and closest approach timestamps in Vancouver time and UTC and preserves both type codes.
 - **PWA Installability:**
   - `public/site.webmanifest` (`display: standalone`, `#0c1d33` theme), `icon-192.png`, `icon-512.png`, `icon-512-maskable.png`, network-first `public/sw.js`, and `beforeinstallprompt` install button.
 

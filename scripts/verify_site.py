@@ -2,6 +2,8 @@
 """Verify UTF-8 integrity, PWA assets, and Playwright 5-viewport responsive layout."""
 from __future__ import annotations
 
+import csv
+from datetime import datetime
 import functools
 import http.server
 import json
@@ -118,7 +120,23 @@ def main() -> None:
                 return Boolean(reg && reg.active);
             }""")
             assert sw_ok, "Service worker did not become active"
-            print(f"Functional checks PASSED: dec6={initial_rows} rows, ge60={ge60_rows}, aug15={summer_rows}, sw_active={sw_ok}")
+            for date, expected in [("2026-09-05", "—"), ("2026-09-07", "1"), ("2026-12-15", "13")]:
+                page.locator("#datePicker").fill(date)
+                page.locator("#datePicker").dispatch_event("change")
+                page.wait_for_function("d => document.querySelector('#dayTitle').textContent === d", arg=date)
+                assert page.locator("#dayLnk").text_content() == expected
+            assert "17:00" in page.locator("#eraBanner").text_content()
+            with page.expect_download() as download:
+                page.locator("#exportCsvBtn").click()
+            with download.value.path().open(encoding="utf-8", newline="") as f:
+                exported = list(csv.DictReader(f))
+            assert len(exported) == 13
+            for row in exported:
+                for field in ("peak", "cpa"):
+                    local = datetime.fromisoformat(row[field + "_local"])
+                    utc = datetime.fromisoformat(row[field + "_utc"].replace("Z", "+00:00"))
+                    assert local == utc
+            print(f"Functional checks PASSED: latest={initial_rows} rows, ge60={ge60_rows}, aug15={summer_rows}, sw_active={sw_ok}")
 
             ctx.close()
             browser.close()

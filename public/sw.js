@@ -1,4 +1,4 @@
-const CACHE_NAME = "capitol-hill-airspace-v2";
+const CACHE_NAME = "capitol-hill-airspace-v3";
 const PRECACHE_URLS = [
   "/",
   "/index.html",

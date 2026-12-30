@@ -92,20 +92,20 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/60 border border-teal-500/30 text-teal-300 text-xs font-mono uppercase tracking-wider mb-3">
-            <span>Public Verification Explorer · Jun 13 – Dec 6, 2026</span>
+            <span>Public Screening Explorer · Jun 13 – Dec 15, 2026</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
             Daily Planes &amp; Noise Explorer
           </h1>
           <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
-            Inspect daily aircraft overflights within 1.5 km of Capitol Hill paired with YVR's own Confederation Park Noise Monitoring Terminal (NMT) 1-second readings via WebTrak.
+            Compare recorded aircraft passages within 1.5 km of Capitol Hill with one-second sound readings at YVR’s Confederation Park noise monitoring terminal (NMT). Timing suggests a possible source. Other aircraft or local sounds may contribute.
           </p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
           <a href="https://webtrak.emsbk.com/yvr5" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 transition-colors whitespace-nowrap">
             Open YVR WebTrak ↗
           </a>
-          <a href="https://github.com/oncoapop/flight-tracker" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 transition-colors whitespace-nowrap">
+          <a href="https://github.com/oncoapop/capitol_hill_airspace" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 transition-colors whitespace-nowrap">
             Source &amp; Scripts ↗
           </a>
         </div>
@@ -114,24 +114,24 @@
       <!-- HEADLINE KPI STRIP -->
       <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-[#071220]/80 border border-white/10 rounded-xl p-4">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Clean Linked Events</div>
-          <div id="kpiLinked" class="mt-1 text-2xl sm:text-3xl font-extrabold text-teal-300 font-mono">3,168</div>
-          <div id="kpiLinkedSub" class="mt-1 text-[11px] text-slate-400">Jun–Aug: 565 (adsb.lol) · Sep–Dec: 2,603 (OpenSky)</div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Plausibly Associated Peaks</div>
+          <div id="kpiLinked" class="mt-1 text-2xl sm:text-3xl font-extrabold text-teal-300 font-mono">2,196</div>
+          <div id="kpiLinkedSub" class="mt-1 text-[11px] text-slate-400">Jun–Aug: 565 · Sep–Dec 15: 1,631 (adsb.lol)</div>
         </div>
         <div class="bg-[#071220]/80 border border-white/10 rounded-xl p-4">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Reaching &ge; 60 dBA</div>
-          <div id="kpiGe60" class="mt-1 text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">918</div>
-          <div id="kpiGe60Sub" class="mt-1 text-[11px] text-slate-400">29.0% of linked sample (883 strictly &gt; 60.0)</div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Selected Rows &ge; 60 dBA</div>
+          <div id="kpiGe60" class="mt-1 text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">743</div>
+          <div id="kpiGe60Sub" class="mt-1 text-[11px] text-slate-400">33.8% of selected peaks (718 strictly &gt; 60.0)</div>
         </div>
         <div class="bg-[#071220]/80 border border-white/10 rounded-xl p-4">
           <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Median Peak dBA</div>
-          <div id="kpiGe65" class="mt-1 text-2xl sm:text-3xl font-extrabold text-rose-400 font-mono">58.0 dBA</div>
-          <div id="kpiGe65Sub" class="mt-1 text-[11px] text-slate-400">IQR 55.7–60.3 · &ge; 65 dBA: 111</div>
+          <div id="kpiGe65" class="mt-1 text-2xl sm:text-3xl font-extrabold text-rose-400 font-mono">58.7 dBA</div>
+          <div id="kpiGe65Sub" class="mt-1 text-[11px] text-slate-400">IQR 56.5–60.8 · &ge; 65 dBA: 84</div>
         </div>
         <div class="bg-[#071220]/80 border border-white/10 rounded-xl p-4">
           <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Night (23:00–07:00)</div>
-          <div id="kpiNight" class="mt-1 text-2xl sm:text-3xl font-extrabold text-sky-300 font-mono">307</div>
-          <div class="mt-1 text-[11px] text-slate-400">Recognized sleep-period hours</div>
+          <div id="kpiNight" class="mt-1 text-2xl sm:text-3xl font-extrabold text-sky-300 font-mono">217</div>
+          <div class="mt-1 text-[11px] text-slate-400">Selected peaks in Vancouver local time</div>
         </div>
       </div>
     </div>
@@ -144,14 +144,14 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
           <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700">Daily Activity Timeline</div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Planes &amp; Verified Noise Events Per Day</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Click any bar to load that day's flights in the Day Inspector below.</p>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Recorded passages and selected sound peaks per day</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Select a bar for daily coverage and records. Sound samples vary by day. Missing comparisons appear as gaps. The archive ends partway through December 15.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" data-range="noise" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0c1d33] text-white transition-colors">Noise Era (Jun–Dec 2026)</button>
-          <button type="button" data-range="90d" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Fall Audit (Sep–Dec 2026)</button>
-          <button type="button" data-range="2yr" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Full 2-Year (Jan 2025–Dec 2026)</button>
+          <button type="button" data-range="90d" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Fall sample (Sep–Dec 2026)</button>
+          <button type="button" data-range="2yr" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Full archive (Jan 2025–Dec 2026)</button>
         </div>
       </div>
 
@@ -160,12 +160,12 @@
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
             <input id="toggleTot" type="checkbox" checked class="accent-slate-700 rounded">
             <span class="inline-block w-2.5 h-2.5 rounded-sm bg-slate-300"></span>
-            <span class="font-medium text-slate-700">Total Overflights/Day</span>
+            <span class="font-medium text-slate-700">Recorded passages/Day</span>
           </label>
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
             <input id="toggleLnk" type="checkbox" checked class="accent-teal-700 rounded">
             <span class="inline-block w-2.5 h-2.5 rounded-sm bg-teal-600"></span>
-            <span class="font-medium text-slate-700">Linked Noise Events/Day</span>
+            <span class="font-medium text-slate-700">Selected peaks/Day</span>
           </label>
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
             <input id="toggleG60" type="checkbox" checked class="accent-amber-600 rounded">
@@ -173,7 +173,7 @@
             <span class="font-medium text-slate-700">&ge; 60 dBA Events/Day</span>
           </label>
         </div>
-        <span id="timelineHint" class="text-[11px] font-mono text-slate-500">Dashed markers show 27 Nov 2025 VAMP launch &amp; 1 Sep OpenSky switch; 20 Jun &amp; 12 Jul 2026 are adsb.lol archive outage days</span>
+        <span id="timelineHint" class="text-[11px] font-mono text-slate-500">Markers show the arrival change, start of sound sampling and change in sampling method. A gap in aircraft data means no recorded coverage.</span>
       </div>
 
       <div class="mt-4 relative h-64 sm:h-72 w-full">
@@ -191,7 +191,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <button id="prevDayBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">&larr; Prev</button>
-          <input id="datePicker" type="date" min="2025-01-01" max="2026-12-06" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 bg-white">
+          <input id="datePicker" type="date" min="2025-01-01" max="2026-12-15" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 bg-white">
           <button id="nextDayBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">Next &rarr;</button>
           <button id="jumpLatestBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Latest</button>
           <button id="jumpBusiestBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-xs font-semibold text-teal-900 border border-teal-200">Busiest Day</button>
@@ -205,11 +205,11 @@
       <!-- DAY KPI MINI CARDS -->
       <div class="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-          <div class="text-[11px] font-mono text-slate-500 uppercase">Total Overflights</div>
+          <div class="text-[11px] font-mono text-slate-500 uppercase">Recorded passages</div>
           <div id="dayTot" class="text-xl font-extrabold text-slate-900 font-mono mt-0.5">—</div>
         </div>
         <div class="bg-teal-50/60 border border-teal-200 rounded-xl p-3">
-          <div class="text-[11px] font-mono text-teal-800 uppercase">Clean Linked Noise</div>
+          <div class="text-[11px] font-mono text-teal-800 uppercase">Plausibly Associated</div>
           <div id="dayLnk" class="text-xl font-extrabold text-teal-800 font-mono mt-0.5">—</div>
         </div>
         <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3">
@@ -241,8 +241,8 @@
       <div class="mt-5 space-y-3">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-mode="linked" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0c1d33] text-white">Confirmed Noise Events</button>
-            <button id="modeAllBtn" type="button" data-mode="all" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">All Overflights (incl. Unlinked / Quiet)</button>
+            <button type="button" data-mode="linked" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0c1d33] text-white">Plausibly Associated Peaks</button>
+            <button id="modeAllBtn" type="button" data-mode="all" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">All fall candidates</button>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -263,7 +263,7 @@
             <button type="button" data-filter="night" class="filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Night (23–07)</button>
             <button type="button" data-filter="jets" class="filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">All Jets</button>
             <button type="button" data-filter="widebody" class="filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Widebody Jets</button>
-            <button type="button" data-filter="prop" class="filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Turboprop / Local</button>
+            <button type="button" data-filter="prop" class="filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Propeller / Helicopter</button>
           </div>
 
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
@@ -306,12 +306,12 @@
     <!-- SECTION 3: FLEET / AIRCRAFT TYPE >= 60 dBA BREAKDOWN -->
     <section id="fleet" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
       <div class="pb-4 border-b border-slate-100">
-        <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700">Combined Clean Sample (3,168 Events)</div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Which Aircraft Types Exceed 60 dBA?</h2>
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700">Selected sample (2,196 peaks)</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">How often did selected peaks reach 60 dBA by aircraft type?</h2>
         <p class="text-xs sm:text-sm text-slate-600 mt-1">
-          Observed share of uniquely linked readings reaching &ge; 60.0 dBA at Confederation Park NMT across the 3,168 clean events (Jun–Dec 2026). Among the top 15 aircraft types, A333 (61.8%) and B789 (55.3%) recorded the highest shares &ge; 60 dBA, compared with 16.7% for DH8D and 6.1% for A321. These are descriptive sample counts, not a compliance test. Click any type code to filter the Day Inspector.
+          The table shows the 15 most frequent types among 1,964 selected peaks with matching aircraft codes. Another 197 pairs disagree and 35 lack evidence. Their 232 peaks remain in the overall figures. Distance, flight conditions and sampling vary across types. These percentages describe the sample and cannot rank aircraft by inherent loudness.
         </p>
-        <div id="jetSplitStrip" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+        <div id="jetSplitStrip" class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs"></div>
       </div>
       <div class="mt-4 overflow-x-auto border border-slate-200 rounded-xl">
         <table class="min-w-full divide-y divide-slate-200 text-xs">
@@ -319,7 +319,7 @@
             <tr>
               <th class="px-3 py-2.5 text-left">Type</th>
               <th class="px-3 py-2.5 text-left">Category</th>
-              <th class="px-3 py-2.5 text-right">Linked Events</th>
+              <th class="px-3 py-2.5 text-right">Selected peaks</th>
               <th class="px-3 py-2.5 text-right">&ge; 60 dBA</th>
               <th class="px-3 py-2.5 text-right">% &ge; 60 dBA</th>
               <th class="px-3 py-2.5 text-right">Median Peak</th>
@@ -336,18 +336,18 @@
       <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700">Verification Standards &amp; Caveats</div>
       <h2 class="text-xl font-bold text-slate-900">How to Read &amp; Cross-Check This Data</h2>
       <ul class="list-disc pl-5 space-y-2">
-        <li><strong>Two Non-Overlapping Trajectory Sources:</strong> Daily totals through <strong>31 Aug 2026</strong> come from the <code class="font-mono text-xs bg-slate-100 px-1 rounded">adsb.lol</code> archive (24,156 passages; 565 WebTrak-linked events Jun 13–Aug 31). Totals from <strong>1 Sep – 6 Dec 2026</strong> come from our automated OpenSky Network API collector (1.5 km radius around Capitol Hill; 6,827 WebTrak-screened passages Sep 8–Dec 6; 2,603 clean unique links).</li>
-        <li><strong>Direct Measurement Only:</strong> All figures and charts on this page are generated directly from recorded trajectory records and Confederation Park NMT measurements, with no simulated, interpolated, or illustrative data.</li>
-        <li><strong>WebTrak 90-Day Retention Window:</strong> Public WebTrak only retains ~90 days of replayable history, so <strong>1–7 Sep 2026</strong> rolled off public retention prior to fall archival (aircraft counts remain visible from OpenSky).</li>
-        <li><strong>Calibration Tone Removal:</strong> 7 scheduled Confederation Park NMT test tones (91.0–99.9 dBA at 12:00 and 18:00 local time) are excluded from acoustic summaries and tagged transparently as <code class="font-mono text-xs bg-slate-100 px-1 rounded">CAL_SPIKE</code> when viewing all overflights.</li>
-        <li><strong>Screening Method:</strong> Sound arrival is predicted from 3D NMT slant range at 343 m/s. Confirmed links require &ge; 3.0 dB LAeq rise in the 13s central window over the &plusmn;45s adjacent ambient baseline, one passing WebTrak radar track within 6 km / 6 s, and no competing passage.</li>
-        <li><strong>Scope Boundary:</strong> Adjacent baselines represent actual ambient community noise (not guaranteed aircraft-free silence); outdoor 1-second NMT peaks are screening measurements rather than official ANOMS SEL/Lmax events or clinical diagnoses; 23:00–07:00 counts represent sleep-period exposure rather than proof of regulatory curfew breaches.</li>
+        <li><strong>Recorded passages.</strong> The adsb.lol archive contains 34,091 passages within 1.5 km from January 1, 2025 through December 15, 2026. Repeat passes count separately. The earlier PDF counts each aircraft once per day. Reception and sampling can vary. The first archive uses first recorded point time and the second uses closest approach to the summit.</li>
+        <li><strong>What changed.</strong> The previous 3,168-row release used OpenSky for fall. This edition uses adsb.lol for both periods and extends through December 15. The change in sample size reflects different records and selection methods. It cannot measure a change in community noise.</li>
+        <li><strong>Sound coverage.</strong> Summer had 1,245 usable comparisons and 565 selected peaks. Of 9,896 September–December passages, 3,809 were candidates, 3,468 had usable comparisons and 1,631 peaks were retained. September 1–6 had no usable comparisons. The first fall comparison was September 7 at 22:18 Vancouver time. The archive ends at 17:00 local time on December 15. Even days with observations contain selected windows only.</li>
+        <li><strong>Suspected calibration artifacts.</strong> We flag otherwise eligible fall peaks of at least 75 dBA during the 12:00 or 18:00 minute. Three 91.0 dBA readings on October 5, 16 and 19 fit that pattern. Station logs would be needed to confirm the cause. Including them changes the sample from 2,196 to 2,199, the counts at or above 60 and 65 dBA from 743 and 84 to 746 and 87, and the maximum from 78.6 to 91.0 dBA. The median stays at 58.7 dBA.</li>
+        <li><strong>Selection.</strong> We compare the 13-second window around predicted sound arrival (slant distance divided by 343 m/s) with nearby ambient levels. The screen requires an LAeq rise of at least 3 dB, one qualifying WebTrak track within 6 km and 6 seconds, and no recorded competing passage. The peak is the highest one-second reading in the window. Ambient levels may include aircraft.</li>
+        <li><strong>Interpretation.</strong> The 60 dBA threshold and 23:00–07:00 interval are descriptive filters. These outdoor readings cannot establish noise at a home, sleep effects, legal violations or an official event assignment. Summer type codes agree on 520 of 565 rows and fall codes on 1,444 of 1,631. Even matching codes leave aircraft identity uncertain.</li>
       </ul>
       <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs font-mono">
         <span class="font-bold text-slate-700">Machine-Readable Data for Journalists &amp; Agencies:</span>
         <a href="/data/daily_summary.json" target="_blank" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-teal-800 underline">daily_summary.json ↗</a>
         <a href="/data/meta.json" target="_blank" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-teal-800 underline">meta.json ↗</a>
-        <a href="https://github.com/oncoapop/flight-tracker" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-teal-800 underline">github.com/oncoapop/flight-tracker ↗</a>
+        <a href="https://github.com/oncoapop/capitol_hill_airspace" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-teal-800 underline">github.com/oncoapop/flight-tracker ↗</a>
       </div>
     </section>
 
@@ -361,7 +361,7 @@
       </div>
       <div class="flex items-center gap-4">
         <a href="/" class="hover:text-white">Main Portal</a>
-        <a href="https://github.com/oncoapop/flight-tracker" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub Repository</a>
+        <a href="https://github.com/oncoapop/capitol_hill_airspace" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub Repository</a>
       </div>
     </div>
   </footer>
@@ -372,7 +372,7 @@
       daily: [],
       dailyByDate: {},
       months: {},
-      selectedDate: "2026-12-06",
+      selectedDate: "2026-12-15",
       range: "noise",
       mode: "linked",
       filter: "all",
@@ -385,16 +385,16 @@
     };
 
     const DISP_LABELS = {
-      LINKED: ["Linked Noise Event", "bg-teal-100 text-teal-900 border-teal-200"],
+      LINKED: ["Plausibly Associated", "bg-teal-100 text-teal-900 border-teal-200"],
       COMPETING: ["Competing Aircraft", "bg-amber-100 text-amber-900 border-amber-200"],
       ELEV_INCOMPLETE: ["Elevated (No Unique Radar)", "bg-slate-100 text-slate-700 border-slate-200"],
       NO_RISE: ["Below +3 dB Screen", "bg-slate-100 text-slate-500 border-slate-200"],
-      NO_SUPPORT: ["Incomplete Audio Window", "bg-slate-100 text-slate-500 border-slate-200"],
+      NO_SUPPORT: ["Incomplete sound comparison", "bg-slate-100 text-slate-500 border-slate-200"],
       NO_WEBTRAK: ["No WebTrak Retention", "bg-sky-100 text-sky-900 border-sky-200"],
-      CAL_SPIKE: ["Calibration Tone Excluded", "bg-purple-100 text-purple-900 border-purple-200"]
+      CAL_SPIKE: ["Suspected Cal. Artifact", "bg-purple-100 text-purple-900 border-purple-200"]
     };
 
-    const WIDEBODY = new Set(["B788","B789","B78X","B77W","B77L","B772","B773","B763","B764","B744","B748","A332","A333","A338","A339","A359","A35K","A388","A343","A346","MD11","DC10"]);
+    const WIDEBODY = new Set(["B788","B789","B78X","B77W","B77L","B772","B773","B762","B763","B764","B744","B748","A332","A333","A338","A339","A359","A35K","A388","A343","A346","MD11","DC10"]);
 
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -412,7 +412,7 @@
     async function loadMonth(ym) {
       if (STATE.months[ym]) return STATE.months[ym];
       const res = await fetch(`/data/months/${ym}.json`);
-      if (!res.ok) return {};
+      if (!res.ok) throw new Error("Monthly records unavailable");
       const data = await res.json();
       STATE.months[ym] = data;
       return data;
@@ -434,7 +434,7 @@
       const datasets = [];
       if (showTot) {
         datasets.push({
-          label: "Total Overflights",
+          label: "Recorded passages",
           data: slice.map(d => d.tot),
           backgroundColor: slice.map(d => {
             if (d.d === STATE.selectedDate) return "rgba(12, 29, 51, 0.92)";
@@ -446,7 +446,7 @@
       }
       if (showLnk) {
         datasets.push({
-          label: "Linked Noise Events",
+          label: "Selected peaks",
           data: slice.map(d => d.lnk),
           backgroundColor: "rgba(15, 118, 110, 0.85)",
           borderRadius: 2,
@@ -469,7 +469,8 @@
           const { ctx: c, chartArea, scales: { x } } = chart;
           const markers = [
             { date: "2025-11-27", label: "VAMP Launch (27 Nov 2025)", color: "#dc2626" },
-            { date: "2026-09-01", label: "Source -> OpenSky (1 Sep)", color: "#0369a1" }
+            { date: "2026-06-13", label: "Sound sample begins", color: "#0369a1" },
+            { date: "2026-09-01", label: "Fall sampling begins", color: "#0369a1" }
           ];
           c.save();
           for (const m of markers) {
@@ -521,7 +522,8 @@
               callbacks: {
                 afterTitle: (items) => {
                   const d = slice[items[0].dataIndex];
-                  return d && d.max != null ? `Max Peak: ${d.max.toFixed(1)} dBA` : "";
+                  return d.cov === "unavailable" ? "No usable sound comparisons" :
+                    [d.scr + " usable comparisons" + (d.cov === "partial" ? " (partial day)" : ""), d.max == null ? "No selected peaks" : "Max selected peak " + d.max.toFixed(1) + " dBA"];
                 }
               }
             }
@@ -602,74 +604,56 @@
       document.getElementById("datePicker").value = dStr;
       document.getElementById("dayTitle").textContent = dStr;
 
-      document.getElementById("dayTot").textContent = dayMeta ? dayMeta.tot : "—";
-      document.getElementById("dayLnk").textContent = dayMeta ? dayMeta.lnk : "—";
-      document.getElementById("dayG60").textContent = dayMeta ? dayMeta.g60 : "—";
+      document.getElementById("dayTot").textContent = dayMeta?.tot ?? "—";
+      document.getElementById("dayLnk").textContent = (dayMeta && dayMeta.lnk != null) ? dayMeta.lnk : "—";
+      document.getElementById("dayG60").textContent = (dayMeta && dayMeta.g60 != null) ? dayMeta.g60 : "—";
       document.getElementById("dayMax").textContent = (dayMeta && dayMeta.max != null) ? `${dayMeta.max.toFixed(1)}` : "—";
-      document.getElementById("dayNgt").textContent = dayMeta ? dayMeta.ngt : "—";
+      document.getElementById("dayNgt").textContent = (dayMeta && dayMeta.ngt != null) ? dayMeta.ngt : "—";
 
       const banner = document.getElementById("eraBanner");
       const modeAllBtn = document.getElementById("modeAllBtn");
-      if (dayMeta && dayMeta.tot === 0) {
-        banner.className = "mt-4 p-3 rounded-xl border border-slate-300 bg-slate-100 text-slate-800 text-xs";
-        banner.innerHTML = `<strong>Archive Coverage Gap:</strong> No telemetry was archived in <code class="font-mono">adsb.lol</code> for ${dStr} (0 indicates missing archive coverage, not zero flights).`;
-        modeAllBtn.disabled = true;
-        modeAllBtn.classList.add("opacity-50", "cursor-not-allowed");
-      } else if (!dayMeta || dayMeta.era === "adsb_only_pre_webtrak") {
-        banner.className = "mt-4 p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs";
-        banner.innerHTML = `<strong>Pre-WebTrak ADS-B Period:</strong> ${dayMeta ? dayMeta.tot : 0} overflights recorded in the <code class="font-mono">adsb.lol</code> archive on ${dStr}. Public WebTrak acoustic history is only available from <strong>13 June 2026</strong> onward.`;
-        modeAllBtn.disabled = true;
-        modeAllBtn.classList.add("opacity-50", "cursor-not-allowed");
-      } else if (dayMeta.era === "summer_noise_sampled") {
-        banner.className = "mt-4 p-3 rounded-xl border border-teal-200 bg-teal-50/70 text-teal-900 text-xs";
-        banner.innerHTML = `<strong>Summer Policy-Linkage Cohort (adsb.lol + YVR WebTrak):</strong> Showing confirmed uniquely linked noise events from the 565-flight summer series. Total ADS-B overflights on ${dStr}: <strong>${dayMeta.tot}</strong>.`;
-        STATE.mode = "linked";
-        modeAllBtn.disabled = true;
-        modeAllBtn.classList.add("opacity-50", "cursor-not-allowed");
-        document.querySelectorAll(".mode-btn").forEach(b => {
-          b.className = b.dataset.mode === "linked"
-            ? "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0c1d33] text-white"
-            : "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-400 cursor-not-allowed";
-        });
-      } else if (dayMeta.era === "retention_gap") {
-        banner.className = "mt-4 p-3 rounded-xl border border-sky-200 bg-sky-50 text-sky-900 text-xs";
-        banner.innerHTML = `<strong>WebTrak 90-Day Retention Gap (Sep 1–7, 2026):</strong> ${dayMeta.tot} aircraft overflights recorded by our automated OpenSky Network API collector (1.5 km radius around Capitol Hill). Public WebTrak audio for this date had expired before archival; toggle <em>All Overflights</em> to inspect the flights.`;
-        STATE.mode = "all";
-        modeAllBtn.disabled = false;
-        modeAllBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      const fall = dayMeta.era === "fall_noise_correlated";
+      modeAllBtn.disabled = !fall;
+      if (!fall) STATE.mode = "linked";
+      const notices = [];
+      if (dayMeta.tot == null) notices.push("No aircraft records are available for this date.");
+      if (dayMeta.cov === "unavailable") {
+        notices.push("No usable sound comparisons. Noise levels are unknown.");
       } else {
-        banner.className = "mt-4 p-3 rounded-xl border border-emerald-200 bg-emerald-50/60 text-emerald-950 text-xs";
-        const calNote = dayMeta.cal ? ` (${dayMeta.cal} scheduled NMT calibration tone excluded from acoustic stats)` : "";
-        banner.innerHTML = `<strong>Fall Full-Audit Era (OpenSky + YVR WebTrak):</strong> All ${dayMeta.tot} overflights on ${dStr} were screened against Confederation Park NMT${calNote}. Toggle between <em>Confirmed Noise Events</em> and <em>All Overflights</em>.`;
-        modeAllBtn.disabled = false;
-        modeAllBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        if (dayMeta.cov === "partial") notices.push(dStr === "2026-12-15" ? "Partial day. The archive ends at 17:00 Vancouver time." : "Partial day at a sound sampling boundary.");
+        notices.push(dayMeta.scr + " usable sound comparisons from selected windows.");
       }
-
-      if (dayMeta && dayMeta.era !== "summer_noise_sampled") {
-        document.querySelectorAll(".mode-btn").forEach(b => {
-          b.className = b.dataset.mode === STATE.mode
-            ? "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0c1d33] text-white"
-            : "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
-        });
-      }
+      if (fall) notices.push(allRows.length + " candidate rows available. Daily sound totals use selected peaks only.");
+      if (dayMeta.era === "summer_noise_sampled") notices.push("Summer details include selected peaks only.");
+      if (dayMeta.cal) notices.push(dayMeta.cal + " suspected calibration artifact excluded from totals.");
+      banner.textContent = notices.join(" ");
+      banner.className = "mt-4 p-3 rounded-xl border text-xs " + (dayMeta.cov === "observed" ? "bg-teal-50 text-teal-900" : "bg-amber-50 text-amber-950");
+      document.querySelectorAll(".mode-btn").forEach(b => {
+        b.className = b.dataset.mode === STATE.mode
+          ? "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0c1d33] text-white"
+          : "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 disabled:opacity-50";
+      });
 
       const filtered = filterDayRows(allRows);
       STATE.currentFiltered = filtered;
-      renderHourlyChart(filtered);
+      document.getElementById("hourlyChart").parentElement.parentElement.hidden = !filtered.length;
+      if (filtered.length) renderHourlyChart(filtered);
+      document.getElementById("exportCsvBtn").disabled = !filtered.length;
 
       document.getElementById("tableStatus").textContent =
-        `Showing ${filtered.length} of ${allRows.length} archived rows on ${dStr} · Click any row for verification details`;
+        `Showing ${filtered.length} of ${allRows.length} archived rows on ${dStr} · Select a row to inspect the evidence`;
 
       const tbody = document.getElementById("flightsTbody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">No flights match the current filter on ${esc(dStr)}.</td></tr>`;
+        const empty = dayMeta.cov === "unavailable" ? "Sound comparison unavailable for this date." : "No rows match this selection.";
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">${empty}</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((r, i) => {
         const dispInfo = DISP_LABELS[r.disp] || [r.disp, "bg-slate-100 text-slate-700 border-slate-200"];
         const route = (r.orig || r.dest) ? `${esc(r.orig || "?")} &rarr; ${esc(r.dest || "?")}` : "—";
-        const delStr = r.del != null ? `+${r.del.toFixed(1)} dB` : "—";
+        const delStr = r.del != null ? `${r.del > 0 ? "+" : ""}${r.del.toFixed(1)} dB` : "—";
         const altStr = r.alt != null ? r.alt.toLocaleString() : "—";
         const ngtTag = r.ngt ? '<span class="ml-1 px-1 py-0.5 rounded bg-sky-100 text-sky-900 text-[10px] font-mono">NIGHT</span>' : "";
         const isOpen = STATE.expandedIdx === i;
@@ -679,17 +663,17 @@
             <tr class="bg-slate-50/90">
               <td colspan="8" class="px-4 py-3 border-t border-slate-200">
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <div><span class="text-slate-500 block">UTC Timestamp</span><span class="font-mono font-semibold text-slate-800">${esc(r.utc)}</span></div>
-                  <div><span class="text-slate-500 block">ICAO24 / Type Match</span><span class="font-mono font-semibold text-slate-800">${esc(r.icao)} · ${esc(r.tm || "—")}</span></div>
-                  <div><span class="text-slate-500 block">NMT Slant Range</span><span class="font-mono font-semibold text-slate-800">${r.rng != null ? r.rng.toLocaleString() + " m" : "—"}</span></div>
-                  <div><span class="text-slate-500 block">Timing Residual</span><span class="font-mono font-semibold text-slate-800">${r.res != null ? r.res + " s" : "—"}</span></div>
+                  <div class="break-all"><span class="text-slate-500 block">Sound peak (Vancouver / UTC)</span>${r.t_pk ? esc(r.t_pk + " / " + r.utc_pk) : "—"}</div>
+                  <div class="break-all"><span class="text-slate-500 block">Closest approach to monitor (Vancouver / UTC)</span>${esc(r.t_cpa + " / " + r.utc_cpa)}</div>
+                  <div><span class="text-slate-500 block">ICAO24 / Type Evidence</span><span class="font-mono font-semibold text-slate-800">${esc(r.icao)} · Src:${esc(r.src_type || "—")} / WT:${esc(r.wt_type || "—")} (${esc(r.tm || "—")})</span></div>
+                  <div><span class="text-slate-500 block">NMT Slant Range / Residual</span><span class="font-mono font-semibold text-slate-800">${r.rng != null ? r.rng.toLocaleString() + " m" : "—"} · ${r.res != null ? r.res + " s" : "—"}</span></div>
                   <div><span class="text-slate-500 block">Central 13s LAeq</span><span class="font-mono font-semibold text-slate-800">${r.clq != null ? r.clq.toFixed(2) + " dBA" : "—"}</span></div>
                   <div><span class="text-slate-500 block">Ambient Baseline (&plusmn;45s)</span><span class="font-mono font-semibold text-slate-800">${r.rlq != null ? r.rlq.toFixed(2) + " dBA" : "—"}</span></div>
                   <div><span class="text-slate-500 block">Source / Category</span><span class="font-mono font-semibold text-slate-800">${esc(r.src)} · ${esc(r.cat)}</span></div>
                   <div><span class="text-slate-500 block">WebTrak / Passage ID</span><span class="font-mono font-semibold text-slate-800 break-all">${esc(r.wk)}</span></div>
                 </div>
                 <div class="mt-2 pt-2 border-t border-slate-200 text-[11px] text-slate-500">
-                  Note: Outdoor 1-second Confederation Park NMT reading during aircraft passage. Single-event spikes can include unrepresented aircraft or local ground sound; formal attribution requires YVR ANOMS reconciliation.
+                  The table uses peak time for associated, competing and flagged peaks, and closest approach for other candidates. Outdoor sound may include local sources. Type evidence compares adsb.lol (Src) with WebTrak (WT).
                 </div>
               </td>
             </tr>`;
@@ -719,10 +703,13 @@
     async function selectDate(dStr) {
       STATE.selectedDate = dStr;
       STATE.expandedIdx = null;
+      STATE.currentFiltered = [];
+      document.getElementById("exportCsvBtn").disabled = true;
       const dayMeta = STATE.dailyByDate[dStr];
       let rows = [];
       if (dayMeta && dayMeta.det) {
         const mData = await loadMonth(dStr.slice(0, 7));
+        if (STATE.selectedDate !== dStr) return;
         rows = mData[dStr] || [];
       }
       renderTimeline();
@@ -731,10 +718,10 @@
 
     function exportCurrentCsv() {
       const rows = STATE.currentFiltered || [];
-      const hdr = ["date","local_time","utc","callsign","icao24","aircraft_type","category","origin","destination","altitude_ft","nmt_range_m","peak_dba","delta_db","central_laeq","ref_laeq","residual_s","disposition","source","track_or_passage_id"];
+      const hdr = ["date","peak_local","peak_utc","cpa_local","cpa_utc","callsign","icao24","aircraft_type","src_type","wt_type","type_match","category","origin","destination","altitude_ft","nmt_range_m","peak_dba","delta_db","central_laeq","ref_laeq","residual_s","disposition","source","track_or_passage_id","interpretation"];
       const lines = [hdr.join(",")];
       for (const r of rows) {
-        const vals = [STATE.selectedDate, r.t, r.utc, r.cs, r.icao, r.type, r.cat, r.orig, r.dest, r.alt ?? "", r.rng ?? "", r.pk ?? "", r.del ?? "", r.clq ?? "", r.rlq ?? "", r.res ?? "", r.disp, r.src, r.wk]
+        const vals = [STATE.selectedDate, r.t_pk ?? "", r.utc_pk ?? "", r.t_cpa ?? "", r.utc_cpa ?? "", r.cs, r.icao, r.type, r.src_type ?? "", r.wt_type ?? "", r.tm ?? "", r.cat, r.orig, r.dest, r.alt ?? "", r.rng ?? "", r.pk ?? "", r.del ?? "", r.clq ?? "", r.rlq ?? "", r.res ?? "", r.disp, r.src, r.wk, "Selected windows at Confederation Park. Aircraft attribution uncertain."]
           .map(v => `"${String(v).replace(/"/g, '""')}"`);
         lines.push(vals.join(","));
       }
@@ -782,18 +769,20 @@
       for (const d of STATE.daily) STATE.dailyByDate[d.d] = d;
 
       document.getElementById("kpiLinked").textContent = STATE.meta.combined_linked.toLocaleString();
-      document.getElementById("kpiLinkedSub").textContent = `Jun–Aug: ${STATE.meta.summer_linked} (adsb.lol) · Sep–Dec: ${STATE.meta.fall_linked.toLocaleString()} (OpenSky; ${STATE.meta.cal_removed} cal. tones removed)`;
+      document.getElementById("kpiLinkedSub").textContent = `Jun–Aug: ${STATE.meta.summer_linked} · Sep–Dec 15: ${STATE.meta.fall_linked.toLocaleString()} (adsb.lol; ${STATE.meta.cal_removed} suspected cal. excluded)`;
       document.getElementById("kpiGe60").textContent = STATE.meta.combined_ge60.toLocaleString();
-      document.getElementById("kpiGe60Sub").textContent = `${STATE.meta.combined_pct60}% of linked sample (${STATE.meta.combined_gt60.toLocaleString()} strictly > 60.0)`;
+      document.getElementById("kpiGe60Sub").textContent = `${STATE.meta.combined_pct60}% of selected peaks (${STATE.meta.combined_gt60.toLocaleString()} strictly > 60.0)`;
       document.getElementById("kpiGe65").textContent = `${STATE.meta.combined_median_dba} dBA`;
       document.getElementById("kpiGe65Sub").textContent = `IQR ${STATE.meta.combined_q25_dba}–${STATE.meta.combined_q75_dba} · ≥ 65 dBA: ${STATE.meta.combined_ge65}`;
       document.getElementById("kpiNight").textContent = STATE.meta.combined_night.toLocaleString();
 
       const jetPct = STATE.meta.jet_linked ? (STATE.meta.jet_ge60 * 100 / STATE.meta.jet_linked).toFixed(1) : "0.0";
       const nonJetPct = STATE.meta.non_jet_linked ? (STATE.meta.non_jet_ge60 * 100 / STATE.meta.non_jet_linked).toFixed(1) : "0.0";
+      const unkPct = STATE.meta.unknown_linked ? (STATE.meta.unknown_ge60 * 100 / STATE.meta.unknown_linked).toFixed(1) : "0.0";
       document.getElementById("jetSplitStrip").innerHTML = `
-        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-900">Jets (Widebody + Narrowbody/Biz):</strong> <span class="font-mono">${STATE.meta.jet_linked.toLocaleString()} linked (${STATE.meta.jet_ge60.toLocaleString()} &ge; 60 dBA / ${jetPct}%)</span></div>
-        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-900">Turboprops, Helicopters &amp; Light Aircraft:</strong> <span class="font-mono">${STATE.meta.non_jet_linked.toLocaleString()} linked (${STATE.meta.non_jet_ge60.toLocaleString()} &ge; 60 dBA / ${nonJetPct}%)</span></div>
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-900">Jets (Widebody + Narrowbody/Biz):</strong> <span class="font-mono">${STATE.meta.jet_linked.toLocaleString()} rows (${STATE.meta.jet_ge60.toLocaleString()} &ge; 60 dBA / ${jetPct}%)</span></div>
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-900">Known Non-Jets (Prop, Heli, Light):</strong> <span class="font-mono">${STATE.meta.non_jet_linked.toLocaleString()} rows (${STATE.meta.non_jet_ge60.toLocaleString()} &ge; 60 dBA / ${nonJetPct}%)</span></div>
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-900">Conflicting or missing codes:</strong> <span class="font-mono">${STATE.meta.unknown_linked.toLocaleString()} rows (${STATE.meta.unknown_ge60.toLocaleString()} &ge; 60 dBA / ${unkPct}%)</span></div>
       `;
 
       renderFleetTable(STATE.meta.top_types);

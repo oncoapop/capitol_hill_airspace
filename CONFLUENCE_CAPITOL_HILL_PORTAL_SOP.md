@@ -2,7 +2,7 @@
 
 - **Space Key & Reference:** `CAPITOL-HILL / Operations / SOP-01`
 - **Project / Workstream:** Capitol Hill Airspace Portal (`capitol-hill-airspace` / AssistantYou `AY-3`)
-- **Last Updated:** 2026-12-07
+- **Last Updated:** 2026-12-30
 - **Live Hosting URLs:**
   - Main Portal: `https://capitol-hill-airspace.web.app/`
   - Daily Planes & Noise Explorer: `https://capitol-hill-airspace.web.app/explorer.html`
@@ -19,22 +19,20 @@ The portal is a zero-backend static web application hosted on **Firebase Hosting
 
 - **`public/index.html`**: Main community/regulator briefing portal summarizing the Jan 2025 – Aug 2026 independent `adsb.lol` trajectory study, official NAV CANADA VAMP charts, side-by-side live radar embeds (YVR WebTrak + Capitol Hill OpenSky tracker), reporting form, and regulatory directory.
 - **`public/explorer.html`**: Interactive Daily Planes & Noise Explorer powered by static JSON exports under `public/data/` (`daily_summary.json`, `meta.json`, and `months/2026-06.json`–`2026-12.json`).
-- **`scripts/build_explorer_data.py`**: Deterministic builder joining `adsb.lol` (`passages.csv` + `P3_POLICY_LINKAGE/reasonably_linked_unique.csv`) and OpenSky (`flights.sqlite3` + `FLIGHT_NOISE_RACKNERD_202609_12/all_overflights_noise.csv`) with strict non-overlapping date boundaries.
+- **`scripts/build_explorer_data.py`** combines adsb.lol passage extracts with summer policy dispositions, summer selected peaks and fall WebTrak candidate comparisons.
 - **PWA Assets**: `public/site.webmanifest` (`display: standalone`), `public/sw.js` (network-first Service Worker), `icon-192.png`, `icon-512.png`, `icon-512-maskable.png`.
 
 ---
 
 ## 2. Data Integrity, Press-Scrutiny & Security Controls
 
-1. **Non-Overlapping Date Boundaries (Zero Double Counting):**
-   - `2025-01-01` to `2026-08-31`: Daily totals from `adsb.lol` (`24,156` passages); linked acoustic rows (`565`) from `13 Jun – 31 Aug 2026`.
-   - `2026-09-01` to `2026-09-07`: OpenSky overflights tagged `NO_WEBTRAK` due to WebTrak's 90-day rolling public retention limit.
-   - `2026-09-08` to `2026-12-06`: All `6,827` OpenSky overflights screened against Confederation Park NMT (`2,603` clean unique links).
-2. **Calibration Tone Exclusion:**
-   - `7` scheduled Confederation Park NMT test tones (`91.0–99.9 dBA` occurring at `12:00` and `18:00` local time) are re-tagged `CAL_SPIKE` and excluded from acoustic statistics (`max`, `median`, `>= 60 dBA`, `>= 65 dBA`).
-3. **Press & Regulator Precision Safeguards:**
-   - Lead KPI metrics emphasize **Median + IQR** (`58.0 dBA`, `IQR 55.7–60.3`) and distinguish **`918 >= 60.0 dBA`** (`29.0%`) from **`883 strictly > 60.0 dBA`**.
-   - `adsb.lol` outage dates (`2026-06-20`, `2026-07-12`) display an explicit `Archive Coverage Gap` notice rather than implying zero flights.
+1. **Passages and coverage**
+   - Check the 34,091 archived passages and 4,713 usable comparisons against the [release summary](README.md). Summer row details cover selected peaks only. The fall table includes 3,809 candidates from 9,896 passages.
+   - Check September 5 for unavailable sound data, September 7 for two usable comparisons and December 15 for a partial archive day ending at 17:00 Vancouver time.
+2. **Selection and attribution**
+   - Check the 2,196 selected peaks and 743 at or above 60 dBA. Include the sensitivity analysis with three suspected artifacts and keep both source type codes in the export.
+   - Check the 58.7 dBA median and 56.5–60.8 dBA IQR. Present 197 conflicting and 35 unavailable type comparisons separately.
+3. **Reader guidance**
    - Every expanded row verification drawer states that outdoor 1-second NMT readings are screening measurements and require YVR ANOMS reconciliation for formal attribution.
    - OpenSky tracker attribution explicitly describes it as an automated OpenSky Network API collector (`1.5 km` radius).
 4. **HTTP Security Headers (`firebase.json`):**
