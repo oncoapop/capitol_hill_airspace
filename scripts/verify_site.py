@@ -120,17 +120,18 @@ def main() -> None:
                 return Boolean(reg && reg.active);
             }""")
             assert sw_ok, "Service worker did not become active"
-            for date, expected in [("2026-09-05", "—"), ("2026-09-07", "1"), ("2026-12-15", "13")]:
+            for date, expected in [("2026-09-05", "—"), ("2026-09-07", "1"), ("2026-12-30", "3"), ("2026-12-15", "19")]:
                 page.locator("#datePicker").fill(date)
                 page.locator("#datePicker").dispatch_event("change")
                 page.wait_for_function("d => document.querySelector('#dayTitle').textContent === d", arg=date)
                 assert page.locator("#dayLnk").text_content() == expected
-            assert "17:00" in page.locator("#eraBanner").text_content()
+                if date == "2026-12-30":
+                    assert "16:00" in page.locator("#eraBanner").text_content()
             with page.expect_download() as download:
                 page.locator("#exportCsvBtn").click()
             with download.value.path().open(encoding="utf-8", newline="") as f:
                 exported = list(csv.DictReader(f))
-            assert len(exported) == 13
+            assert len(exported) == 19
             for row in exported:
                 for field in ("peak", "cpa"):
                     local = datetime.fromisoformat(row[field + "_local"])

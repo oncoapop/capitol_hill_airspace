@@ -20,6 +20,8 @@ PASSAGES_CSV = Path(r"E:\CODEX\flight-tracker\reports\FLIGHT_NOISE_P3_TRACE_2026
 P3_UNIQUE_CSV = Path(r"E:\CODEX\flight-tracker\reports\FLIGHT_NOISE_P3_POLICY_LINKAGE_20260930\reasonably_linked_unique.csv")
 ADSBLOL_FALL_PASSAGES_CSV = Path(r"E:\CODEX\flight-tracker\data\adsblol_202609_12\passages_202609_12.csv")
 ADSBLOL_FALL_NOISE_CSV = Path(r"E:\CODEX\flight-tracker\reports\FLIGHT_NOISE_ADSBLOL_202609_12\all_overflights_noise.csv")
+ADSBLOL_REFRESH_PASSAGES_CSV = Path(r"E:\CODEX\flight-tracker\data\adsblol_202612_refresh\passages_20261216_30.csv")
+ADSBLOL_REFRESH_NOISE_CSV = Path(r"E:\CODEX\flight-tracker\reports\FLIGHT_NOISE_ADSBLOL_202612_REFRESH\all_overflights_noise.csv")
 
 OUT_DATA = Path(r"E:\CODEX\capitol-hill-airspace\public\data")
 OUT_MONTHS = OUT_DATA / "months"
@@ -124,12 +126,18 @@ def main() -> None:
             "t_cpa_utc": r["t_cpa_utc"],
             }
 
-    # 1b. Add Sep 1 – Dec 15, 2026 adsb.lol passages (plus Aug 31 evening 17:00–23:59 PDT from 2026-09-01 UTC)
-    with ADSBLOL_FALL_PASSAGES_CSV.open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            d_loc = r["ch_date_local"]
-            if d_loc:
-                daily_adsb_tot[d_loc] += 1
+    # 1b. Add Sep 1 – Dec 30, 2026 adsb.lol passages (deduped by passage_key)
+    seen_fall_passages: set[str] = set()
+    for p_csv in (ADSBLOL_FALL_PASSAGES_CSV, ADSBLOL_REFRESH_PASSAGES_CSV):
+        with p_csv.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                pk_key = r.get("passage_key", "")
+                if pk_key in seen_fall_passages:
+                    continue
+                seen_fall_passages.add(pk_key)
+                d_loc = r["ch_date_local"]
+                if d_loc:
+                    daily_adsb_tot[d_loc] += 1
 
     # Only windows with both a central reading and a usable reference can support a comparison.
     comparisons: collections.Counter[str] = collections.Counter()
@@ -205,7 +213,7 @@ def main() -> None:
     summer_ge60 = sum(1 for _, x in summer_rows if x["pk"] >= 60.0)
     assert summer_ge60 == 205, f"Expected 205 summer >=60 dBA, got {summer_ge60}"
 
-    # 3. Load Sep 1 – Dec 15, 2026 adsb.lol + WebTrak noise correlation
+    # 3. Load Sep 1 – Dec 30, 2026 adsb.lol + WebTrak noise correlation
     DISP_MAP = {
         "REASONABLY_LINKED_UNIQUE": "LINKED",
         "REASONABLY_LINKED_COMPETING": "COMPETING",
@@ -217,105 +225,110 @@ def main() -> None:
     fall_all_count = 0
     fall_clean_rows = []
     fall_cal_rows = []
+    seen_fall_noise: set[str] = set()
 
-    with ADSBLOL_FALL_NOISE_CSV.open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            fall_all_count += 1
-            raw_disp = r["disposition"]
-            is_cal = (
-                raw_disp == "REASONABLY_LINKED_UNIQUE"
-                and r["peak_local"]
-                and r["peak_local"][11:16] in ("12:00", "18:00")
-                and r["peak_dba"]
-                and float(r["peak_dba"]) >= 75.0
-            )
-            disp_code = "CAL_SPIKE" if is_cal else DISP_MAP.get(raw_disp, "NO_SUPPORT")
+    for n_csv in (ADSBLOL_FALL_NOISE_CSV, ADSBLOL_REFRESH_NOISE_CSV):
+        with n_csv.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                pk_key = r.get("passage_key", "")
+                if pk_key in seen_fall_noise:
+                    continue
+                seen_fall_noise.add(pk_key)
+                fall_all_count += 1
+                raw_disp = r["disposition"]
+                is_cal = (
+                    raw_disp == "REASONABLY_LINKED_UNIQUE"
+                    and r["peak_local"]
+                    and r["peak_local"][11:16] in ("12:00", "18:00")
+                    and r["peak_dba"]
+                    and float(r["peak_dba"]) >= 75.0
+                )
+                disp_code = "CAL_SPIKE" if is_cal else DISP_MAP.get(raw_disp, "NO_SUPPORT")
 
-            cpa_epoch = float(r["nmt_t_cpa_epoch"])
-            dt_cpa_utc = dt.datetime.fromtimestamp(cpa_epoch, UTC)
-            dt_cpa_loc = dt_cpa_utc.astimezone(PACIFIC)
-            cpa_loc_str = dt_cpa_loc.strftime("%Y-%m-%d %H:%M:%S")
-            cpa_utc_str = dt_cpa_utc.isoformat().replace("+00:00", "Z")
+                cpa_epoch = float(r["nmt_t_cpa_epoch"])
+                dt_cpa_utc = dt.datetime.fromtimestamp(cpa_epoch, UTC)
+                dt_cpa_loc = dt_cpa_utc.astimezone(PACIFIC)
+                cpa_loc_str = dt_cpa_loc.strftime("%Y-%m-%d %H:%M:%S")
+                cpa_utc_str = dt_cpa_utc.isoformat().replace("+00:00", "Z")
 
-            if r["peak_local"] and r["peak_epoch"]:
-                peak = dt.datetime.fromtimestamp(int(r["peak_epoch"]), UTC)
-                t_pk = peak.astimezone(PACIFIC).isoformat()
-                assert t_pk[:19].replace("T", " ") == r["peak_local"][:19]
-                utc_pk = peak.isoformat().replace("+00:00", "Z")
-            else:
-                t_pk = None
-                utc_pk = None
+                if r["peak_local"] and r["peak_epoch"]:
+                    peak = dt.datetime.fromtimestamp(int(r["peak_epoch"]), UTC)
+                    t_pk = peak.astimezone(PACIFIC).isoformat()
+                    assert t_pk[:19].replace("T", " ") == r["peak_local"][:19]
+                    utc_pk = peak.isoformat().replace("+00:00", "Z")
+                else:
+                    t_pk = None
+                    utc_pk = None
 
-            ts_str = r["peak_local"] if (r["peak_local"] and disp_code in ("LINKED", "COMPETING", "CAL_SPIKE")) else cpa_loc_str
-            d_loc = ts_str[:10]
-            m_loc = ts_str[:7]
-            t_loc = ts_str[11:19]
-            hr_loc = int(t_loc[:2])
+                ts_str = r["peak_local"] if (r["peak_local"] and disp_code in ("LINKED", "COMPETING", "CAL_SPIKE")) else cpa_loc_str
+                d_loc = ts_str[:10]
+                m_loc = ts_str[:7]
+                t_loc = ts_str[11:19]
+                hr_loc = int(t_loc[:2])
 
-            src_type = (r["aircraft_type"] or "").strip().upper()
-            wt_type = (r["wt_aircraft_type"] or "").strip().upper()
-            atype = src_type if r["type_match"] == "MATCH" else ""
-            if r["delta_db"]:
-                comparisons[d_loc] += 1
-            cs = (r["wt_flight_label"] or r["callsign"] or r["wt_tail_number"] or r["registration"] or r["icao"]).strip()
-            orig = (r["wt_origin"] or "").strip()
-            dest = (r["wt_destination"] or "").strip()
-            alt_raw = r["alt_geom_ft"] or r["alt_baro_ft"]
-            alt_ft = round(float(alt_raw)) if alt_raw else None
-            rng_raw = r["wt_nmt_range_m"] or r["nmt_slant_range_m"]
-            rng_m = round(float(rng_raw)) if rng_raw else None
-            pk = round(float(r["peak_dba"]), 1) if r["peak_dba"] else None
-            del_db = round(float(r["delta_db"]), 2) if r["delta_db"] else None
-            clq = round(float(r["central_laeq"]), 2) if r["central_laeq"] else None
-            rlq = round(float(r["ref_laeq"]), 2) if r["ref_laeq"] else None
-            res = round(float(r["wt_residual_s"]), 2) if r["wt_residual_s"] else None
+                src_type = (r["aircraft_type"] or "").strip().upper()
+                wt_type = (r["wt_aircraft_type"] or "").strip().upper()
+                atype = src_type if r["type_match"] == "MATCH" else ""
+                if r["delta_db"]:
+                    comparisons[d_loc] += 1
+                cs = (r["wt_flight_label"] or r["callsign"] or r["wt_tail_number"] or r["registration"] or r["icao"]).strip()
+                orig = (r["wt_origin"] or "").strip()
+                dest = (r["wt_destination"] or "").strip()
+                alt_raw = r["alt_geom_ft"] or r["alt_baro_ft"]
+                alt_ft = round(float(alt_raw)) if alt_raw else None
+                rng_raw = r["wt_nmt_range_m"] or r["nmt_slant_range_m"]
+                rng_m = round(float(rng_raw)) if rng_raw else None
+                pk = round(float(r["peak_dba"]), 1) if r["peak_dba"] else None
+                del_db = round(float(r["delta_db"]), 2) if r["delta_db"] else None
+                clq = round(float(r["central_laeq"]), 2) if r["central_laeq"] else None
+                rlq = round(float(r["ref_laeq"]), 2) if r["ref_laeq"] else None
+                res = round(float(r["wt_residual_s"]), 2) if r["wt_residual_s"] else None
 
-            row_obj = {
-                "t": t_loc,
-                "t_pk": t_pk,
-                "utc_pk": utc_pk,
-                "t_cpa": dt_cpa_loc.isoformat(),
-                "utc_cpa": cpa_utc_str,
-                "cs": cs,
-                "icao": r["icao"],
-                "type": atype,
-                "src_type": src_type,
-                "wt_type": wt_type,
-                "cat": classify_cat(atype),
-                "orig": orig,
-                "dest": dest,
-                "alt": alt_ft,
-                "rng": rng_m,
-                "pk": pk,
-                "del": del_db,
-                "clq": clq,
-                "rlq": rlq,
-                "res": res,
-                "disp": disp_code,
-                "tm": r["type_match"],
-                "src": "adsb.lol+WebTrak",
-                "wk": r["wt_track_key"] or r["passage_key"],
-                "ngt": (hr_loc >= 23 or hr_loc < 7),
-            }
-            months_data[m_loc][d_loc].append(row_obj)
-            if disp_code == "LINKED":
-                fall_clean_rows.append((d_loc, row_obj))
-            elif disp_code == "CAL_SPIKE":
-                fall_cal_rows.append((d_loc, row_obj))
+                row_obj = {
+                    "t": t_loc,
+                    "t_pk": t_pk,
+                    "utc_pk": utc_pk,
+                    "t_cpa": dt_cpa_loc.isoformat(),
+                    "utc_cpa": cpa_utc_str,
+                    "cs": cs,
+                    "icao": r["icao"],
+                    "type": atype,
+                    "src_type": src_type,
+                    "wt_type": wt_type,
+                    "cat": classify_cat(atype),
+                    "orig": orig,
+                    "dest": dest,
+                    "alt": alt_ft,
+                    "rng": rng_m,
+                    "pk": pk,
+                    "del": del_db,
+                    "clq": clq,
+                    "rlq": rlq,
+                    "res": res,
+                    "disp": disp_code,
+                    "tm": r["type_match"],
+                    "src": "adsb.lol+WebTrak",
+                    "wk": r["wt_track_key"] or r["passage_key"],
+                    "ngt": (hr_loc >= 23 or hr_loc < 7),
+                }
+                months_data[m_loc][d_loc].append(row_obj)
+                if disp_code == "LINKED":
+                    fall_clean_rows.append((d_loc, row_obj))
+                elif disp_code == "CAL_SPIKE":
+                    fall_cal_rows.append((d_loc, row_obj))
 
-    assert fall_all_count == 3809, f"Expected 3809 fall rows, got {fall_all_count}"
+    assert fall_all_count == 3809 + 416, f"Expected 4225 fall rows, got {fall_all_count}"
     assert len(fall_cal_rows) == 3, f"Expected 3 calibration spikes, got {len(fall_cal_rows)}"
-    assert len(fall_clean_rows) == 1631, f"Expected 1631 clean fall linked rows, got {len(fall_clean_rows)}"
+    assert len(fall_clean_rows) == 1631 + 200, f"Expected 1831 clean fall linked rows, got {len(fall_clean_rows)}"
     fall_ge60 = sum(1 for _, x in fall_clean_rows if x["pk"] is not None and x["pk"] >= 60.0)
     combined_linked = len(summer_rows) + len(fall_clean_rows)
     combined_ge60 = summer_ge60 + fall_ge60
-    assert combined_linked == 2196 and combined_ge60 == 743
-    assert sum(comparisons.values()) == 1245 + 3468
-    assert sum(daily_adsb_tot.values()) == 24156 + 9935
+    assert combined_linked == 2396 and combined_ge60 == 800
+    assert sum(daily_adsb_tot.values()) == 24156 + 9935 + 1346
 
-    # 4. Build daily_summary.json across 2025-01-01 to 2026-12-15
+    # 4. Build daily_summary.json across 2025-01-01 to 2026-12-30
     start_date = dt.date(2025, 1, 1)
-    end_date = dt.date(2026, 12, 15)
+    end_date = dt.date(2026, 12, 30)
     daily_summary = []
     cur = start_date
     while cur <= end_date:
@@ -418,11 +431,11 @@ def main() -> None:
     meta = {
         "generated_utc": dt.datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "date_min": "2025-01-01",
-        "date_max": "2026-12-15",
+        "date_max": "2026-12-30",
         "noise_date_min": "2026-06-13",
-        "noise_date_max": "2026-12-15",
+        "noise_date_max": "2026-12-30",
         "summer_comparisons": 1245,
-        "fall_comparisons": 3468,
+        "fall_comparisons": sum(comparisons.values()) - 1245,
         "summer_linked": len(summer_rows),
         "summer_ge60": summer_ge60,
         "fall_candidates": fall_all_count,

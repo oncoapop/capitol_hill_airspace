@@ -8,21 +8,21 @@ An independent, measurement-based civic portal for residents, press, and regulat
 
 ---
 
-## Evidence through December 15, 2026
+## Evidence through December 30, 2026
 
 The [original study](public/aircraft-overflight-capitol-hill-study.pdf) counts each aircraft once per usable day. Its tables give 700 likely commercial arrivals within 500 m in 317 days and 3,416 in 256 days, a 6.04-fold change. The difference between medians is 2,337 ft lower and 0.74 km closer. See the [corrections](https://capitol-hill-airspace.web.app/#study-corrections) for the original PDF’s inconsistent conclusion and acoustic interpretation.
 
-The Explorer counts repeat passages within 1.5 km. Both periods now use adsb.lol. The earlier release combined the summer sample with OpenSky in fall, so its 3,168 selected rows are a different sample. The two archive extracts contain 24,156 and 9,935 passages. The second begins at midnight UTC on September 1, adding 39 records to August 31 Vancouver time.
+The Explorer counts repeat passages within 1.5 km. Both periods now use adsb.lol. The earlier release combined the summer sample with OpenSky in fall, so its 3,168 selected rows are a different sample. The archive extracts contain 24,156 (Jan 2025–Aug 2026), 9,935 (Sep 1–Dec 15 UTC), and 1,346 (Dec 16–30 UTC) passages. The September 1 UTC archive adds 39 records to August 31 Vancouver time, and the December 16 UTC archive adds 40 records to December 15 Vancouver time.
 
 | Vancouver dates in 2026 | Usable sound comparisons | Selected peaks | At least 60 dBA |
 |---|---:|---:|---:|
 | June 13 to August 31 | 1,245 | 565 | 205 |
-| September 1 to December 15 | 3,468 | 1,631 | 538 |
-| Combined | 4,713 | 2,196 | 743 |
+| September 1 to December 30 | 3,877 | 1,831 | 595 |
+| Combined | 5,122 | 2,396 | 800 |
 
-The 33.8% share is conditional on selection. Of the 2,196 peaks, 718 exceeded 60 dBA, 84 reached 65 dBA and 217 fell in the 23:00–07:00 interval. The median was 58.7 dBA (IQR 56.5–60.8). Including three suspected calibration artifacts raises the maximum from 78.6 to 91.0 dBA and the count at or above 60 to 746. A station log is needed to verify the cause.
+The 33.4% share is conditional on selection. Of the 2,396 peaks, 774 exceeded 60 dBA, 96 reached 65 dBA and 248 fell in the 23:00–07:00 interval. The median was 58.6 dBA (IQR 56.4–60.8). Including three suspected calibration artifacts raises the maximum from 78.6 to 91.0 dBA and the count at or above 60 to 803. A station log is needed to verify the cause.
 
-Type comparisons require matching codes from both sources. The sample includes 1,183 jet rows, 781 non-jet rows and 232 with conflicting or missing evidence. Timing and type agreement alone cannot establish which aircraft generated a sound. These selected windows cannot quantify a change in residential exposure.
+Type comparisons require matching codes from both sources. The sample includes 1,300 jet rows, 838 non-jet rows and 258 with conflicting or missing evidence. Timing and type agreement alone cannot establish which aircraft generated a sound. These selected windows cannot quantify a change in residential exposure.
 
 The builder reads local upstream CSVs listed in [the script](scripts/build_explorer_data.py), including the summer disposition file alongside the selected rows. The public JSON supports summary checks. Rebuilding from the original measurements requires the upstream archives and analysis.
 

@@ -27,11 +27,11 @@ The portal is a zero-backend static web application hosted on **Firebase Hosting
 ## 2. Data Integrity, Press-Scrutiny & Security Controls
 
 1. **Passages and coverage**
-   - Check the 34,091 archived passages and 4,713 usable comparisons against the [release summary](README.md). Summer row details cover selected peaks only. The fall table includes 3,809 candidates from 9,896 passages.
-   - Check September 5 for unavailable sound data, September 7 for two usable comparisons and December 15 for a partial archive day ending at 17:00 Vancouver time.
+   - Check the 35,437 archived passages and 5,122 usable comparisons against the [release summary](README.md). Summer row details cover selected peaks only. The fall table includes 4,225 candidates from 11,242 passages.
+   - Check September 5 for unavailable sound data, September 7 for two usable comparisons and December 30 for a partial archive day ending at 16:00 Vancouver time (with December 15 now complete at 99 passages / 19 selected peaks).
 2. **Selection and attribution**
-   - Check the 2,196 selected peaks and 743 at or above 60 dBA. Include the sensitivity analysis with three suspected artifacts and keep both source type codes in the export.
-   - Check the 58.7 dBA median and 56.5–60.8 dBA IQR. Present 197 conflicting and 35 unavailable type comparisons separately.
+   - Check the 2,396 selected peaks and 800 at or above 60 dBA. Include the sensitivity analysis with three suspected artifacts and keep both source type codes in the export.
+   - Check the 58.6 dBA median and 56.4–60.8 dBA IQR. Present 219 conflicting and 39 unavailable type comparisons separately.
 3. **Reader guidance**
    - Every expanded row verification drawer states that outdoor 1-second NMT readings are screening measurements and require YVR ANOMS reconciliation for formal attribution.
    - OpenSky tracker attribution explicitly describes it as an automated OpenSky Network API collector (`1.5 km` radius).

@@ -92,7 +92,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/60 border border-teal-500/30 text-teal-300 text-xs font-mono uppercase tracking-wider mb-3">
-            <span>Public Screening Explorer · Jun 13 – Dec 15, 2026</span>
+            <span>Public Screening Explorer · Jun 13 – Dec 30, 2026</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
             Daily Planes &amp; Noise Explorer
@@ -115,22 +115,22 @@
       <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-[#071220]/80 border border-white/10 rounded-xl p-4">
           <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Plausibly Associated Peaks</div>
-          <div id="kpiLinked" class="mt-1 text-2xl sm:text-3xl font-extrabold text-teal-300 font-mono">2,196</div>
-          <div id="kpiLinkedSub" class="mt-1 text-[11px] text-slate-400">Jun–Aug: 565 · Sep–Dec 15: 1,631 (adsb.lol)</div>
+          <div id="kpiLinked" class="mt-1 text-2xl sm:text-3xl font-extrabold text-teal-300 font-mono">2,396</div>
+          <div id="kpiLinkedSub" class="mt-1 text-[11px] text-slate-400">Jun–Aug: 565 · Sep–Dec 30: 1,831 (adsb.lol)</div>
         </div>
         <div class="bg-[#071220]/80 border border-white/10 rounded-xl p-4">
           <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Selected Rows &ge; 60 dBA</div>
-          <div id="kpiGe60" class="mt-1 text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">743</div>
-          <div id="kpiGe60Sub" class="mt-1 text-[11px] text-slate-400">33.8% of selected peaks (718 strictly &gt; 60.0)</div>
+          <div id="kpiGe60" class="mt-1 text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">800</div>
+          <div id="kpiGe60Sub" class="mt-1 text-[11px] text-slate-400">33.4% of selected peaks (774 strictly &gt; 60.0)</div>
         </div>
         <div class="bg-[#071220]/80 border border-white/10 rounded-xl p-4">
           <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Median Peak dBA</div>
-          <div id="kpiGe65" class="mt-1 text-2xl sm:text-3xl font-extrabold text-rose-400 font-mono">58.7 dBA</div>
-          <div id="kpiGe65Sub" class="mt-1 text-[11px] text-slate-400">IQR 56.5–60.8 · &ge; 65 dBA: 84</div>
+          <div id="kpiGe65" class="mt-1 text-2xl sm:text-3xl font-extrabold text-rose-400 font-mono">58.6 dBA</div>
+          <div id="kpiGe65Sub" class="mt-1 text-[11px] text-slate-400">IQR 56.4–60.8 · &ge; 65 dBA: 96</div>
         </div>
         <div class="bg-[#071220]/80 border border-white/10 rounded-xl p-4">
           <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Night (23:00–07:00)</div>
-          <div id="kpiNight" class="mt-1 text-2xl sm:text-3xl font-extrabold text-sky-300 font-mono">217</div>
+          <div id="kpiNight" class="mt-1 text-2xl sm:text-3xl font-extrabold text-sky-300 font-mono">248</div>
           <div class="mt-1 text-[11px] text-slate-400">Selected peaks in Vancouver local time</div>
         </div>
       </div>
@@ -145,7 +145,7 @@
         <div>
           <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700">Daily Activity Timeline</div>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Recorded passages and selected sound peaks per day</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Select a bar for daily coverage and records. Sound samples vary by day. Missing comparisons appear as gaps. The archive ends partway through December 15.</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Select a bar for daily coverage and records. Sound samples vary by day. Missing comparisons appear as gaps. The archive ends partway through December 30.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -191,7 +191,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <button id="prevDayBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">&larr; Prev</button>
-          <input id="datePicker" type="date" min="2025-01-01" max="2026-12-15" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 bg-white">
+          <input id="datePicker" type="date" min="2025-01-01" max="2026-12-30" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 bg-white">
           <button id="nextDayBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">Next &rarr;</button>
           <button id="jumpLatestBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Latest</button>
           <button id="jumpBusiestBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-xs font-semibold text-teal-900 border border-teal-200">Busiest Day</button>
@@ -306,7 +306,7 @@
     <!-- SECTION 3: FLEET / AIRCRAFT TYPE >= 60 dBA BREAKDOWN -->
     <section id="fleet" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
       <div class="pb-4 border-b border-slate-100">
-        <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700">Selected sample (2,196 peaks)</div>
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700">Selected sample (2,396 peaks)</div>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900">How often did selected peaks reach 60 dBA by aircraft type?</h2>
         <p class="text-xs sm:text-sm text-slate-600 mt-1">
           The table shows the 15 most frequent types among 1,964 selected peaks with matching aircraft codes. Another 197 pairs disagree and 35 lack evidence. Their 232 peaks remain in the overall figures. Distance, flight conditions and sampling vary across types. These percentages describe the sample and cannot rank aircraft by inherent loudness.
@@ -336,12 +336,12 @@
       <div class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700">Verification Standards &amp; Caveats</div>
       <h2 class="text-xl font-bold text-slate-900">How to Read &amp; Cross-Check This Data</h2>
       <ul class="list-disc pl-5 space-y-2">
-        <li><strong>Recorded passages.</strong> The adsb.lol archive contains 34,091 passages within 1.5 km from January 1, 2025 through December 15, 2026. Repeat passes count separately. The earlier PDF counts each aircraft once per day. Reception and sampling can vary. The first archive uses first recorded point time and the second uses closest approach to the summit.</li>
-        <li><strong>What changed.</strong> The previous 3,168-row release used OpenSky for fall. This edition uses adsb.lol for both periods and extends through December 15. The change in sample size reflects different records and selection methods. It cannot measure a change in community noise.</li>
-        <li><strong>Sound coverage.</strong> Summer had 1,245 usable comparisons and 565 selected peaks. Of 9,896 September–December passages, 3,809 were candidates, 3,468 had usable comparisons and 1,631 peaks were retained. September 1–6 had no usable comparisons. The first fall comparison was September 7 at 22:18 Vancouver time. The archive ends at 17:00 local time on December 15. Even days with observations contain selected windows only.</li>
-        <li><strong>Suspected calibration artifacts.</strong> We flag otherwise eligible fall peaks of at least 75 dBA during the 12:00 or 18:00 minute. Three 91.0 dBA readings on October 5, 16 and 19 fit that pattern. Station logs would be needed to confirm the cause. Including them changes the sample from 2,196 to 2,199, the counts at or above 60 and 65 dBA from 743 and 84 to 746 and 87, and the maximum from 78.6 to 91.0 dBA. The median stays at 58.7 dBA.</li>
+        <li><strong>Recorded passages.</strong> The adsb.lol archive contains 35,437 passages within 1.5 km from January 1, 2025 through December 30, 2026. Repeat passes count separately. The earlier PDF counts each aircraft once per day. Reception and sampling can vary. The first archive uses first recorded point time and the second uses closest approach to the summit.</li>
+        <li><strong>What changed.</strong> The previous 3,168-row release used OpenSky for fall. This edition uses adsb.lol for both periods and extends through December 30. The change in sample size reflects different records and selection methods. It cannot measure a change in community noise.</li>
+        <li><strong>Sound coverage.</strong> Summer had 1,245 usable comparisons and 565 selected peaks. Of 11,242 September–December passages, 4,225 were candidates, 3,877 had usable comparisons and 1,831 peaks were retained. September 1–6 had no usable comparisons. The first fall comparison was September 7 at 22:18 Vancouver time. The archive ends at 16:00 local time on December 30. Even days with observations contain selected windows only.</li>
+        <li><strong>Suspected calibration artifacts.</strong> We flag otherwise eligible fall peaks of at least 75 dBA during the 12:00 or 18:00 minute. Three 91.0 dBA readings on October 5, 16 and 19 fit that pattern. Station logs would be needed to confirm the cause. Including them changes the sample from 2,396 to 2,399, the counts at or above 60 and 65 dBA from 800 and 96 to 803 and 99, and the maximum from 78.6 to 91.0 dBA. The median stays at 58.6 dBA.</li>
         <li><strong>Selection.</strong> We compare the 13-second window around predicted sound arrival (slant distance divided by 343 m/s) with nearby ambient levels. The screen requires an LAeq rise of at least 3 dB, one qualifying WebTrak track within 6 km and 6 seconds, and no recorded competing passage. The peak is the highest one-second reading in the window. Ambient levels may include aircraft.</li>
-        <li><strong>Interpretation.</strong> The 60 dBA threshold and 23:00–07:00 interval are descriptive filters. These outdoor readings cannot establish noise at a home, sleep effects, legal violations or an official event assignment. Summer type codes agree on 520 of 565 rows and fall codes on 1,444 of 1,631. Even matching codes leave aircraft identity uncertain.</li>
+        <li><strong>Interpretation.</strong> The 60 dBA threshold and 23:00–07:00 interval are descriptive filters. These outdoor readings cannot establish noise at a home, sleep effects, legal violations or an official event assignment. Summer type codes agree on 520 of 565 rows and fall codes on 1,618 of 1,831. Even matching codes leave aircraft identity uncertain.</li>
       </ul>
       <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs font-mono">
         <span class="font-bold text-slate-700">Machine-Readable Data for Journalists &amp; Agencies:</span>
@@ -372,7 +372,7 @@
       daily: [],
       dailyByDate: {},
       months: {},
-      selectedDate: "2026-12-15",
+      selectedDate: "2026-12-30",
       range: "noise",
       mode: "linked",
       filter: "all",
@@ -620,7 +620,7 @@
       if (dayMeta.cov === "unavailable") {
         notices.push("No usable sound comparisons. Noise levels are unknown.");
       } else {
-        if (dayMeta.cov === "partial") notices.push(dStr === "2026-12-15" ? "Partial day. The archive ends at 17:00 Vancouver time." : "Partial day at a sound sampling boundary.");
+        if (dayMeta.cov === "partial") notices.push(dStr === "2026-12-30" ? "Partial day. The archive ends at 16:00 Vancouver time." : "Partial day at a sound sampling boundary.");
         notices.push(dayMeta.scr + " usable sound comparisons from selected windows.");
       }
       if (fall) notices.push(allRows.length + " candidate rows available. Daily sound totals use selected peaks only.");
@@ -769,7 +769,7 @@
       for (const d of STATE.daily) STATE.dailyByDate[d.d] = d;
 
       document.getElementById("kpiLinked").textContent = STATE.meta.combined_linked.toLocaleString();
-      document.getElementById("kpiLinkedSub").textContent = `Jun–Aug: ${STATE.meta.summer_linked} · Sep–Dec 15: ${STATE.meta.fall_linked.toLocaleString()} (adsb.lol; ${STATE.meta.cal_removed} suspected cal. excluded)`;
+      document.getElementById("kpiLinkedSub").textContent = `Jun–Aug: ${STATE.meta.summer_linked} · Sep–Dec 30: ${STATE.meta.fall_linked.toLocaleString()} (adsb.lol; ${STATE.meta.cal_removed} suspected cal. excluded)`;
       document.getElementById("kpiGe60").textContent = STATE.meta.combined_ge60.toLocaleString();
       document.getElementById("kpiGe60Sub").textContent = `${STATE.meta.combined_pct60}% of selected peaks (${STATE.meta.combined_gt60.toLocaleString()} strictly > 60.0)`;
       document.getElementById("kpiGe65").textContent = `${STATE.meta.combined_median_dba} dBA`;
